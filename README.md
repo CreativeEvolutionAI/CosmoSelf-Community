@@ -1,8 +1,19 @@
-# CosmoSelf · The Steve Jobs Archive
+# CosmoSelf · Your personal knowledge universe
+
+A local desktop workspace for notes, people, meetings and files. Follow a connection back to the original record, then ask a model running on your own computer to help you read it.
+
+**[Download for Mac · Apple Silicon](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-macOS-arm64.zip)　·　[Download for Windows · x64](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Windows-x64.zip)**
+
+| Your computer | First launch |
+| --- | --- |
+| Mac · Apple Silicon, macOS 14+ | Extract the ZIP and install Python 3.11+. Open `macos/Start Demo.command` for the sample in your local browser. To use the bundled native app with your own notes, follow the [Mac setup guide](macos/README.md). |
+| Windows · Intel or AMD x64 | Extract the entire ZIP and double-click `Start CosmoSelf.cmd`. Python is included. The workspace opens in an Edge app window when Edge is available. Use `Open My Vault.cmd` for your own notes. |
+
+[All 11 feature demos](showcase/en/README.md) · [Release notes](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest) · [简体中文](README.zh-CN.md)
+
+### Inside the Steve Jobs archive
 
 **Follow a question from a memory to a source, a collaborator and a product.** Why did type matter on the original Macintosh? At Stanford, Jobs recalled studying calligraphy. The Computer History Museum names Susan Kare as the designer of Mac icons and fonts. Open both records in CosmoSelf and follow the links: two perspectives on one machine, each with its own author.
-
-[Download for Mac or Windows](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest) · [简体中文](README.zh-CN.md) · [All 11 feature demos](showcase/en/README.md)
 
 [![Explore clusters of public records on an interactive star map](showcase/en/03-knowledge/preview.png)](showcase/en/03-knowledge/walkthrough.gif)
 
@@ -44,10 +55,8 @@ Open **Channels & sync → Local models & agent channels**. Choose a provider, d
 
 Model weights and external runtimes are separate downloads. Once weights are installed, note Q&A uses the local service. Harness can have other tools configured independently. [Runtime setup](docs/local-models.md)
 
-### Run it
+### Run from source
 
-- **Windows x64** · Extract the portable ZIP, then double-click **Start CosmoSelf.cmd** for English or **中文分身演示.cmd** for Chinese. Python is included.
-- **Apple Silicon, macOS 14+** · Extract the ZIP. With Python 3.11+ installed, open **macos/Start Demo.command** or **macos/中文分身演示.command**. Native window instructions are in [the Mac guide](macos/README.md).
-- **Source** · With Python 3.11+, run `python3 quickstart.py --demo --demo-language en` and open <http://127.0.0.1:8770>. Chinese uses `--demo-language zh` and port 8771. For your own notes, run `python3 quickstart.py --vault "/path/to/vault"`.
+With Python 3.11+, run `python3 quickstart.py --demo --demo-language en` and open <http://127.0.0.1:8770>. Chinese uses `--demo-language zh` and port 8771. For your own notes, run `python3 quickstart.py --vault "/path/to/vault"`.
 
 The two demo languages have separate editable copies. Live account sync stays off in both. The historic notes cite public material; the research questions, deliverables and simulated seminar are editorial examples. CosmoSelf is an independent project. [Historical sources](docs/sources.md) · [Reuse and attribution](LICENSE)

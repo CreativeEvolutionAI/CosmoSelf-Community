@@ -1,8 +1,19 @@
-# CosmoSelf · 我为宇宙｜乔布斯公开档案
+# CosmoSelf · 我为宇宙
+
+一款在电脑上运行的个人知识管理 App。把笔记、人物、会议和文件放进同一个工作区，从一条线索点回原文，也可以让本地模型帮你阅读。
+
+**[下载 Mac 桌面版（Apple 芯片）](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-macOS-arm64.zip)　·　[下载 Windows 桌面版（x64，含 AMD）](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Windows-x64.zip)**
+
+| 你的电脑 | 下载后怎么打开 |
+| --- | --- |
+| Mac · Apple 芯片，macOS 14 或更高 | 解压，准备 Python 3.11+。首次体验可双击 `macos/中文分身演示.command`，在本机浏览器看乔布斯示例。使用自己的知识库时，按 [Mac 原生 App 安装说明](macos/README.md) 启动包内的「我为宇宙.app」。 |
+| Windows · Intel 或 AMD 64 位 | 完整解压，双击 `中文分身演示.cmd`。已内置 Python，优先在 Edge 独立窗口打开。体验后可双击 `Open My Vault.cmd` 选择自己的笔记目录。 |
+
+[完整更新介绍](docs/updates-1.13.zh-CN.md) · [11 段中文功能导览](showcase/zh-CN/README.md) · [English](README.md)
+
+### 先逛逛乔布斯的公开档案
 
 一堂书法课怎样进入了 Macintosh 的故事？乔布斯在斯坦福回忆了旁听书法的经历，计算机历史博物馆则记录了设计图标和字体的苏珊·凯尔。在这里，可以从个人回忆走向团队署名，再回到产品本身。
-
-[下载 Mac / Windows](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest) · [English](README.md) · [逐项观看 11 段中文实录](showcase/zh-CN/README.md)
 
 [![我的宇宙：乔布斯的公开资料星图](showcase/zh-CN/03-knowledge/preview.png)](showcase/zh-CN/03-knowledge/walkthrough.gif)
 
@@ -14,4 +25,4 @@
 
 ![打开本地模型和 DeepSeek Harness 配置](showcase/zh-CN/11-runtimes/walkthrough.gif)
 
-**开始使用。** Windows x64 解压后双击「中文分身演示.cmd」，Mac 安装 Python 3.11+ 后打开「macos/中文分身演示.command」。源码版运行 `python3 quickstart.py --demo --demo-language zh`，浏览器打开 <http://127.0.0.1:8771>。英文示例在 8770 端口。两套演示库分开保存，默认关闭真实渠道同步。[史料索引](docs/sources.md)
+公开版分别保存中英文示例，默认关闭真实账户同步。[史料索引](docs/sources.md)
