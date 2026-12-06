@@ -1,0 +1,32 @@
+name: Desktop verification
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -q
+      - run: python script/package_windows.py dist/CosmoSelf-Windows-x64.zip
+      - name: Open the packaged offline example
+        shell: powershell
+        run: |
+          Expand-Archive dist/CosmoSelf-Windows-x64.zip "$env:RUNNER_TEMP\CosmoSelf QA"
+          cd "$env:RUNNER_TEMP\CosmoSelf QA"
+          .\windows\Start-CosmoSelf.ps1 -NoWindow
+          $setup = Invoke-RestMethod http://127.0.0.1:8770/api/setup
+          if ($setup.product -ne 'CosmoSelf' -or !$setup.demo) { throw 'Unexpected workspace' }
+          $env:KNOWLEDGE_VAULT = $setup.vault
+          $reply = '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_notes","arguments":{"query":"Macintosh"}}}' | .\runtime\python.exe -X utf8 mcp_archive.py | ConvertFrom-Json
+          $notes = $reply.result.content[0].text | ConvertFrom-Json
+          if ($notes.total -lt 1 -or $notes.notes[0].path -notlike '*.md') { throw 'Packaged MCP search failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CosmoSelf-Windows-x64
+          path: dist/*.zip

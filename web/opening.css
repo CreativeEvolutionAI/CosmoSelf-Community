@@ -1,0 +1,75 @@
+html.cosmos-arriving,html.cosmos-arriving body{background:#060a14}
+html.cosmos-arriving .shell{visibility:hidden}
+
+@property --cosmos-iris{
+  syntax:'<percentage>';
+  inherits:false;
+  initial-value:-14%;
+}
+
+#cosmos-opening{
+  --gate:clamp(126px,32vmin,330px);
+  position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;border-radius:0;outline:0;overflow:hidden;isolation:isolate;
+  color:#f1f4ff;box-shadow:none;
+  background:radial-gradient(ellipse at 50% 42%,#202a43 0%,#101829 33%,#070d19 66%,#040811 100%);
+}
+#cosmos-opening::backdrop{background:transparent}
+#cosmos-opening[open]{
+  -webkit-mask-image:radial-gradient(ellipse farthest-corner at 50% 42%,transparent var(--cosmos-iris),#000 calc(var(--cosmos-iris) + 12%));
+  mask-image:radial-gradient(ellipse farthest-corner at 50% 42%,transparent var(--cosmos-iris),#000 calc(var(--cosmos-iris) + 12%));
+  animation:opening-reveal var(--opening-time,2.45s) linear both;
+}
+.opening-field,.opening-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.opening-field{
+  background:linear-gradient(130deg,#17324d48,transparent 52%,#34264040),url('/sky/carina.jpg') 52% 45%/cover;
+  mix-blend-mode:screen;transform-origin:50% 42%;animation:opening-nebula var(--opening-time,2.45s) ease-out both;
+}
+.opening-stars{transform-origin:50% 42%;animation:opening-stars var(--opening-time,2.45s) ease-in both}
+.opening-gate{
+  position:absolute;left:50%;top:42%;width:var(--gate);height:var(--gate);margin:calc(var(--gate) / -2);
+  pointer-events:none;animation:opening-gate var(--opening-time,2.45s) both;
+}
+.opening-gate::before{content:'';position:absolute;inset:-32%;border-radius:50%;background:radial-gradient(circle,#a9c9ed38,transparent 67%)}
+.opening-lens,.opening-rim,.opening-orbit{position:absolute;inset:0;border-radius:50%}
+.opening-lens{
+  background:radial-gradient(ellipse at 38% 32%,transparent 25%,#080f1c77 70%,#0b1528 102%),url('/sky/m74.jpg') 18% 43%/158% auto;
+  box-shadow:inset 0 0 18px 5px #a3d4ec36,inset -9px -10px 38px #02050b9e;
+}
+.opening-rim{
+  border:1px solid #a1beed82;border-top-color:#edf3ff;border-left-color:#d6b5a8;
+  box-shadow:-2px -1px 9px #dbc5b361,1px 2px 15px #94c8f965;transform:rotate(-26deg);
+}
+.opening-orbit{inset:-9%;border:1px solid #b2c5e442;transform:rotate(-22deg) scaleY(.61);z-index:1}
+.opening-orbit::before{
+  content:'';position:absolute;top:13%;left:12%;height:4px;width:4px;border-radius:50%;
+  background:#f6ddba;box-shadow:0 0 7px 2px #f1bd8399;
+}
+.opening-signature{
+  position:absolute;left:5%;right:5%;top:calc(42% + var(--gate)/2 + clamp(18px,3.5vmin,34px));
+  text-align:center;animation:opening-signature var(--opening-time,2.45s) both;pointer-events:none;
+}
+#cosmos-opening h2{color:#f4f6ff;font:620 clamp(25px,4.1vmin,47px)/1.2 var(--ai-font-sans);letter-spacing:.12em;text-indent:.12em}
+#cosmos-opening:lang(en) h2{letter-spacing:-.035em;text-indent:0}
+#cosmos-opening p{margin:9px 0 0;color:#bdc9dc;font:450 clamp(11px,1.45vmin,15px)/1.5 var(--ai-font-sans);letter-spacing:.12em}
+#opening-skip{
+  position:absolute;top:max(16px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));display:flex;
+  gap:7px;align-items:center;border:1px solid #b8cbe945;border-radius:8px;padding:6px 11px;
+  color:#dce6f3;background:#0a1423cc;font:550 12px/1.4 var(--ai-font-sans);
+}
+#opening-skip:hover{background:#26394e}
+#opening-skip:focus-visible{outline:2px solid #b2d2ee;outline-offset:3px}
+#opening-replay{margin-top:12px}
+@keyframes opening-reveal{0%,68%{opacity:1;--cosmos-iris:-14%}78%{opacity:1;--cosmos-iris:0%}100%{opacity:0;--cosmos-iris:105%}}
+@keyframes opening-nebula{from{opacity:.035;transform:scale(.99)}55%{opacity:.34}to{opacity:.20;transform:scale(1.09)}}
+@keyframes opening-stars{0%{opacity:.32;transform:scale(.94)}52%{opacity:1}100%{opacity:.55;transform:scale(1.24)}}
+@keyframes opening-gate{0%{transform:scale(.08);opacity:.10}34%{transform:scale(.97);opacity:1;animation-timing-function:ease-out}66%{transform:scale(1.025);opacity:1;animation-timing-function:ease-in}100%{transform:scale(2);opacity:0}}
+@keyframes opening-signature{0%,9%{opacity:0;transform:translateY(7px)}33%,67%{opacity:1;transform:translateY(0)}88%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #cosmos-opening[open]{animation:none;mask:none;-webkit-mask:none}
+  #cosmos-opening .opening-gate,#cosmos-opening .opening-signature,#cosmos-opening .opening-stars{animation:none}
+  #cosmos-opening .opening-field{animation:none;opacity:.21}
+}
+
+#cosmos-opening[data-automatic=true]{z-index:10;pointer-events:none;--opening-time:.35s}
+#cosmos-opening[data-automatic=true] #opening-skip{display:none}

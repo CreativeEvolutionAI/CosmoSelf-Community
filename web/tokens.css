@@ -1,0 +1,60 @@
+/* CosmoSelf desktop theme.
+ * Default theme is light. Add .theme-dark to <html> for dark mode.
+ */
+
+:root {
+  --ai-font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+
+  --ai-canvas: #f7f7f8;
+  --ai-canvas-soft: #fbfbfb;
+  --ai-surface: #ffffff;
+  --ai-surface-muted: #f1f2f4;
+  --ai-surface-glass: rgba(255, 255, 255, .70);
+  --ai-text: #0a0a0c;
+  --ai-text-secondary: #5f6268;
+  --ai-text-tertiary: #9a9ca3;
+  --ai-border: rgba(10, 10, 12, .10);
+  --ai-border-strong: rgba(10, 10, 12, .15);
+  --ai-focus: #2563eb;
+  --ai-danger: #e5484d;
+  --ai-success: #10b981;
+  --ai-brand-gold: #d4af37;
+
+  --ai-radius-2xs: 4px;
+  --ai-radius-xs: 6px;
+  --ai-radius-sm: 8px;
+  --ai-radius-md: 10px;
+  --ai-radius-lg: 12px;
+  --ai-radius-xl: 16px;
+
+  --ai-shadow-soft: 0 8px 22px rgba(12, 12, 14, .045), inset 0 1px 0 rgba(255, 255, 255, .72);
+  --ai-shadow: 0 12px 34px rgba(12, 12, 14, .055), 0 2px 8px rgba(12, 12, 14, .035), inset 0 1px 0 rgba(255, 255, 255, .82);
+  --ai-shadow-menu: 0 12px 30px rgba(0, 0, 0, .09), inset 0 1px 0 rgba(255, 255, 255, .76);
+  --ai-focus-ring: 0 0 0 4px rgba(37, 99, 235, .12);
+
+  --ai-space-1: 4px;
+  --ai-space-2: 8px;
+  --ai-space-3: 12px;
+  --ai-space-4: 16px;
+  --ai-space-5: 20px;
+  --ai-space-6: 24px;
+  --ai-space-8: 32px;
+  --ai-space-10: 40px;
+}
+
+html.theme-dark {
+  --ai-canvas: #08090a;
+  --ai-canvas-soft: #101114;
+  --ai-surface: #121316;
+  --ai-surface-muted: rgba(255, 255, 255, .08);
+  --ai-surface-glass: rgba(24, 25, 28, .75);
+  --ai-text: #f5f5f6;
+  --ai-text-secondary: #a5a6aa;
+  --ai-text-tertiary: #74767c;
+  --ai-border: rgba(255, 255, 255, .10);
+  --ai-border-strong: rgba(255, 255, 255, .16);
+  --ai-shadow-soft: 0 12px 32px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --ai-shadow: 0 18px 52px rgba(0, 0, 0, .28), 0 3px 12px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .07);
+  --ai-shadow-menu: 0 16px 38px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .07);
+  --ai-focus-ring: 0 0 0 4px rgba(96, 165, 250, .20);
+}

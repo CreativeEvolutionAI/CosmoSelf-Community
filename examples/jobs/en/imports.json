@@ -1,0 +1,17 @@
+{
+  "provider": "other",
+  "records": [
+    {
+      "id": "jobs-study-0",
+      "title": "Practice import · Evidence card",
+      "time": "2026-01-11T10:00:00Z",
+      "content": "Classroom simulation with a fictional session date. Compare Jobs’s recollection with Kare’s documented design credit."
+    },
+    {
+      "id": "jobs-study-1",
+      "title": "Practice import · Museum reading list",
+      "time": "2026-01-11T10:00:00Z",
+      "content": "Classroom simulation with a fictional session date. Compare Jobs’s recollection with Kare’s documented design credit."
+    }
+  ]
+}

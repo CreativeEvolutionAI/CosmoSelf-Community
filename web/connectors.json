@@ -1,0 +1,797 @@
+{
+  "groups": [
+    {
+      "id": "ai",
+      "name": [
+        "AI 对话",
+        "AI conversations"
+      ]
+    },
+    {
+      "id": "chat",
+      "name": [
+        "通讯与会议",
+        "Messages & meetings"
+      ]
+    },
+    {
+      "id": "files",
+      "name": [
+        "云盘与文档",
+        "Drives & documents"
+      ]
+    },
+    {
+      "id": "mail",
+      "name": [
+        "邮件与日历",
+        "Mail & calendars"
+      ]
+    },
+    {
+      "id": "reading",
+      "name": [
+        "阅读与笔记",
+        "Reading & notes"
+      ]
+    },
+    {
+      "id": "activity",
+      "name": [
+        "内容与生活",
+        "Media & activity"
+      ]
+    },
+    {
+      "id": "tools",
+      "name": [
+        "研发与本地",
+        "Developer & local"
+      ]
+    }
+  ],
+  "providers": [
+    {
+      "id": "claude",
+      "group": "ai",
+      "name": [
+        "Claude",
+        "Claude"
+      ],
+      "help": "https://support.claude.com/en/articles/9450526-export-your-claude-data",
+      "description": [
+        "可直接导入 Claude 导出的 conversations.json。",
+        "Import conversations.json from a Claude data export."
+      ],
+      "mode": "export"
+    },
+    {
+      "id": "gemini",
+      "group": "ai",
+      "name": [
+        "Gemini",
+        "Gemini"
+      ],
+      "help": "https://support.google.com/gemini/answer/16920332",
+      "description": [
+        "可直接导入 Google 导出的 Gemini「我的活动」JSON。",
+        "Import Gemini Apps activity JSON from Google Takeout."
+      ],
+      "mode": "export"
+    },
+    {
+      "id": "deepseek",
+      "group": "ai",
+      "name": [
+        "DeepSeek",
+        "DeepSeek"
+      ],
+      "help": "https://chat.deepseek.com",
+      "description": [
+        "将自己选定的对话整理为渠道 JSON。",
+        "Prepare a channel JSON file from your selected chats."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "doubao",
+      "group": "ai",
+      "name": [
+        "豆包",
+        "Doubao"
+      ],
+      "help": "https://www.doubao.com",
+      "description": [
+        "将自己选定的对话整理为渠道 JSON。",
+        "Prepare a channel JSON file from your selected chats."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "qwen",
+      "group": "ai",
+      "name": [
+        "千问",
+        "Qwen"
+      ],
+      "help": "https://www.qianwen.com",
+      "description": [
+        "将自己选定的对话整理为渠道 JSON。",
+        "Prepare a channel JSON file from your selected chats."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "kimi",
+      "group": "ai",
+      "name": [
+        "Kimi",
+        "Kimi"
+      ],
+      "help": "https://www.kimi.com",
+      "description": [
+        "将自己选定的对话整理为渠道 JSON。",
+        "Prepare a channel JSON file from your selected chats."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "yuanbao",
+      "group": "ai",
+      "name": [
+        "腾讯元宝",
+        "Tencent Yuanbao"
+      ],
+      "help": "https://yuanbao.tencent.com",
+      "description": [
+        "将自己选定的对话整理为渠道 JSON。",
+        "Prepare a channel JSON file from your selected chats."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "ernie",
+      "group": "ai",
+      "name": [
+        "文心（原文小言）",
+        "ERNIE Bot"
+      ],
+      "help": "https://yiyan.baidu.com",
+      "description": [
+        "将自己选定的对话整理为渠道 JSON。",
+        "Prepare a channel JSON file from your selected chats."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "zhipu",
+      "group": "ai",
+      "name": [
+        "智谱清言",
+        "Zhipu Qingyan"
+      ],
+      "help": "https://chatglm.cn",
+      "description": [
+        "将自己选定的对话整理为渠道 JSON。",
+        "Prepare a channel JSON file from your selected chats."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "spark",
+      "group": "ai",
+      "name": [
+        "讯飞星火",
+        "iFLYTEK Spark"
+      ],
+      "help": "https://xinghuo.xfyun.cn",
+      "description": [
+        "将自己选定的对话整理为渠道 JSON。",
+        "Prepare a channel JSON file from your selected chats."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "wechat",
+      "group": "chat",
+      "name": [
+        "微信",
+        "WeChat"
+      ],
+      "help": "https://weixin.qq.com",
+      "description": [
+        "归档本人选取的聊天文本和收藏，使用渠道 JSON 导入。",
+        "Import personally selected chat text and favorites as channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "qq",
+      "group": "chat",
+      "name": [
+        "QQ",
+        "QQ"
+      ],
+      "help": "https://im.qq.com",
+      "description": [
+        "将选定会话的消息或纪要转换为渠道 JSON。",
+        "Convert selected messages or meeting notes to channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "wecom",
+      "group": "chat",
+      "name": [
+        "企业微信",
+        "WeCom"
+      ],
+      "help": "https://developer.work.weixin.qq.com/document/path/91774",
+      "description": [
+        "会话内容存档由组织授权，适配器可写入选定消息。",
+        "An organization-authorized archive adapter can ingest selected messages."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "dingtalk",
+      "group": "chat",
+      "name": [
+        "钉钉",
+        "DingTalk"
+      ],
+      "help": "https://open.dingtalk.com/document/",
+      "description": [
+        "为组织授权的应用、机器人消息与事件预留接口。",
+        "Adapter slot for organization-authorized app and bot events."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "lark-im",
+      "group": "chat",
+      "name": [
+        "飞书消息",
+        "Feishu Chat"
+      ],
+      "help": "https://open.feishu.cn",
+      "description": [
+        "将选定会话的消息或纪要转换为渠道 JSON。",
+        "Convert selected messages or meeting notes to channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "slack",
+      "group": "chat",
+      "name": [
+        "Slack",
+        "Slack"
+      ],
+      "help": "https://api.slack.com/methods/conversations.history",
+      "description": [
+        "将选定会话的消息或纪要转换为渠道 JSON。",
+        "Convert selected messages or meeting notes to channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "teams",
+      "group": "chat",
+      "name": [
+        "Microsoft Teams",
+        "Microsoft Teams"
+      ],
+      "help": "https://learn.microsoft.com/en-us/microsoftteams/export-teams-content",
+      "description": [
+        "将选定会话的消息或纪要转换为渠道 JSON。",
+        "Convert selected messages or meeting notes to channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "zoom",
+      "group": "chat",
+      "name": [
+        "Zoom",
+        "Zoom"
+      ],
+      "help": "https://developers.zoom.us/docs/api/",
+      "description": [
+        "将选定会话的消息或纪要转换为渠道 JSON。",
+        "Convert selected messages or meeting notes to channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "telegram",
+      "group": "chat",
+      "name": [
+        "Telegram",
+        "Telegram"
+      ],
+      "help": "https://core.telegram.org/bots/api",
+      "description": [
+        "将选定会话的消息或纪要转换为渠道 JSON。",
+        "Convert selected messages or meeting notes to channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "wps",
+      "group": "files",
+      "name": [
+        "WPS Office",
+        "WPS Office"
+      ],
+      "help": "https://open.wps.cn",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "tencent-docs",
+      "group": "files",
+      "name": [
+        "腾讯文档",
+        "Tencent Docs"
+      ],
+      "help": "https://docs.qq.com",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "lark-docs",
+      "group": "files",
+      "name": [
+        "飞书文档",
+        "Feishu Docs"
+      ],
+      "help": "https://open.feishu.cn",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "baidu-drive",
+      "group": "files",
+      "name": [
+        "百度网盘",
+        "Baidu Netdisk"
+      ],
+      "help": "https://pan.baidu.com",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "aliyun-drive",
+      "group": "files",
+      "name": [
+        "阿里云盘",
+        "Aliyun Drive"
+      ],
+      "help": "https://www.alipan.com",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "quark-drive",
+      "group": "files",
+      "name": [
+        "夸克网盘",
+        "Quark Drive"
+      ],
+      "help": "https://pan.quark.cn",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "jianguoyun",
+      "group": "files",
+      "name": [
+        "坚果云",
+        "Nutstore"
+      ],
+      "help": "https://www.jianguoyun.com",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "google-drive",
+      "group": "files",
+      "name": [
+        "Google Drive",
+        "Google Drive"
+      ],
+      "help": "https://developers.google.com/drive",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "onedrive",
+      "group": "files",
+      "name": [
+        "OneDrive",
+        "OneDrive"
+      ],
+      "help": "https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "dropbox",
+      "group": "files",
+      "name": [
+        "Dropbox",
+        "Dropbox"
+      ],
+      "help": "https://www.dropbox.com/developers",
+      "description": [
+        "导入选定文档的正文、来源链接与更新时间。",
+        "Import document text, source links and modification times."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "qq-mail",
+      "group": "mail",
+      "name": [
+        "QQ 邮箱",
+        "QQ Mail"
+      ],
+      "help": "https://mail.qq.com",
+      "description": [
+        "导入选定邮件或日程的标题、正文与来源时间。",
+        "Import selected emails or events with their original dates."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "netease-mail",
+      "group": "mail",
+      "name": [
+        "网易邮箱",
+        "NetEase Mail"
+      ],
+      "help": "https://mail.163.com",
+      "description": [
+        "导入选定邮件或日程的标题、正文与来源时间。",
+        "Import selected emails or events with their original dates."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "gmail",
+      "group": "mail",
+      "name": [
+        "Gmail",
+        "Gmail"
+      ],
+      "help": "https://developers.google.com/workspace/gmail",
+      "description": [
+        "导入选定邮件或日程的标题、正文与来源时间。",
+        "Import selected emails or events with their original dates."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "outlook",
+      "group": "mail",
+      "name": [
+        "Outlook",
+        "Outlook"
+      ],
+      "help": "https://outlook.live.com",
+      "description": [
+        "导入选定邮件或日程的标题、正文与来源时间。",
+        "Import selected emails or events with their original dates."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "apple-mail",
+      "group": "mail",
+      "name": [
+        "Apple 邮件",
+        "Apple Mail"
+      ],
+      "help": "https://support.apple.com/mail",
+      "description": [
+        "导入选定邮件或日程的标题、正文与来源时间。",
+        "Import selected emails or events with their original dates."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "google-calendar",
+      "group": "mail",
+      "name": [
+        "Google 日历",
+        "Google Calendar"
+      ],
+      "help": "https://developers.google.com/calendar",
+      "description": [
+        "导入选定邮件或日程的标题、正文与来源时间。",
+        "Import selected emails or events with their original dates."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "apple-calendar",
+      "group": "mail",
+      "name": [
+        "Apple 日历",
+        "Apple Calendar"
+      ],
+      "help": "https://support.apple.com/calendar",
+      "description": [
+        "导入选定邮件或日程的标题、正文与来源时间。",
+        "Import selected emails or events with their original dates."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "lark-calendar",
+      "group": "mail",
+      "name": [
+        "飞书日历",
+        "Feishu Calendar"
+      ],
+      "help": "https://open.feishu.cn",
+      "description": [
+        "导入选定邮件或日程的标题、正文与来源时间。",
+        "Import selected emails or events with their original dates."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "wechat-read",
+      "group": "reading",
+      "name": [
+        "微信读书",
+        "WeRead"
+      ],
+      "help": "https://weread.qq.com",
+      "description": [
+        "导入选定书籍的划线、想法与读书笔记。",
+        "Import selected highlights and reading notes from your books."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "yuque",
+      "group": "reading",
+      "name": [
+        "语雀",
+        "Yuque"
+      ],
+      "help": "https://www.yuque.com",
+      "description": [
+        "导入选定的摘录、笔记及原文链接。",
+        "Import selected highlights, notes and original links."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "youdao-note",
+      "group": "reading",
+      "name": [
+        "有道云笔记",
+        "Youdao Note"
+      ],
+      "help": "https://note.youdao.com",
+      "description": [
+        "导入选定的摘录、笔记及原文链接。",
+        "Import selected highlights, notes and original links."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "yinxiang",
+      "group": "reading",
+      "name": [
+        "印象笔记",
+        "Yinxiang Biji"
+      ],
+      "help": "https://www.yinxiang.com",
+      "description": [
+        "导入选定的摘录、笔记及原文链接。",
+        "Import selected highlights, notes and original links."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "notion",
+      "group": "reading",
+      "name": [
+        "Notion",
+        "Notion"
+      ],
+      "help": "https://developers.notion.com",
+      "description": [
+        "导入选定的摘录、笔记及原文链接。",
+        "Import selected highlights, notes and original links."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "readwise",
+      "group": "reading",
+      "name": [
+        "Readwise",
+        "Readwise"
+      ],
+      "help": "https://readwise.io/api_deets",
+      "description": [
+        "导入选定的摘录、笔记及原文链接。",
+        "Import selected highlights, notes and original links."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "rss",
+      "group": "reading",
+      "name": [
+        "RSS",
+        "RSS"
+      ],
+      "help": "https://www.rssboard.org/rss-specification",
+      "description": [
+        "导入选定的摘录、笔记及原文链接。",
+        "Import selected highlights, notes and original links."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "zhihu",
+      "group": "activity",
+      "name": [
+        "知乎",
+        "Zhihu"
+      ],
+      "help": "https://www.zhihu.com",
+      "description": [
+        "归档个人选定的内容、收藏或导出记录。",
+        "Archive selected personal content, bookmarks or exported records."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "bilibili",
+      "group": "activity",
+      "name": [
+        "哔哩哔哩",
+        "Bilibili"
+      ],
+      "help": "https://www.bilibili.com",
+      "description": [
+        "归档个人选定的内容、收藏或导出记录。",
+        "Archive selected personal content, bookmarks or exported records."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "xiaohongshu",
+      "group": "activity",
+      "name": [
+        "小红书",
+        "Xiaohongshu"
+      ],
+      "help": "https://www.xiaohongshu.com",
+      "description": [
+        "归档个人选定的内容、收藏或导出记录。",
+        "Archive selected personal content, bookmarks or exported records."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "douyin",
+      "group": "activity",
+      "name": [
+        "抖音",
+        "Douyin"
+      ],
+      "help": "https://www.douyin.com",
+      "description": [
+        "归档个人选定的内容、收藏或导出记录。",
+        "Archive selected personal content, bookmarks or exported records."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "weibo",
+      "group": "activity",
+      "name": [
+        "微博",
+        "Weibo"
+      ],
+      "help": "https://weibo.com",
+      "description": [
+        "归档个人选定的内容、收藏或导出记录。",
+        "Archive selected personal content, bookmarks or exported records."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "alipay",
+      "group": "activity",
+      "name": [
+        "支付宝",
+        "Alipay"
+      ],
+      "help": "https://www.alipay.com",
+      "description": [
+        "导入本人选取并转换的账单摘要。",
+        "Import selected statement summaries as channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "github",
+      "group": "tools",
+      "name": [
+        "GitHub",
+        "GitHub"
+      ],
+      "help": "https://docs.github.com",
+      "description": [
+        "将本地记录或授权项目数据转换为渠道 JSON。",
+        "Convert local records or authorized project data to channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "linear",
+      "group": "tools",
+      "name": [
+        "Linear",
+        "Linear"
+      ],
+      "help": "https://developers.linear.app",
+      "description": [
+        "将本地记录或授权项目数据转换为渠道 JSON。",
+        "Convert local records or authorized project data to channel JSON."
+      ],
+      "mode": "adapter"
+    },
+    {
+      "id": "filesystem",
+      "group": "tools",
+      "name": [
+        "本地文件",
+        "Local files"
+      ],
+      "help": "",
+      "description": [
+        "将本地记录或授权项目数据转换为渠道 JSON。",
+        "Convert local records or authorized project data to channel JSON."
+      ],
+      "mode": "adapter"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.build/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+runtime/
+.env
+.env.*
+*.sqlite*
+*.log
