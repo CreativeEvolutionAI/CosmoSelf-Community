@@ -20,6 +20,7 @@ from urllib.parse import parse_qs, quote, urlsplit
 import sources
 import desktop_platform
 import library
+import vault_chat
 import local_setup
 import codex_source
 import history_source
@@ -70,12 +71,29 @@ def enabled_connections():
         return list(local_setup.SCHEDULES) if STATE.exists() else []
 
 
+def agent_snapshot():
+    for row in note_snapshot():
+        yield row
+    for relative,stamp,size in contacts.snapshot(CONTACTS):
+        yield str(CONTACTS / relative), "people:"+relative, stamp, size, "contacts"
+
+
+def agent_note(path):
+    if path.startswith("people:"):
+        relative=path[7:]
+        if not any(key==relative for key,_,_ in contacts.snapshot(CONTACTS)):
+            raise ValueError("Unknown profile")
+        file=CONTACTS/relative
+        return {"path":path,"title":file.stem,"text":file.read_text(encoding="utf-8-sig")}
+    return get_note(path)
+
+
 def setup_status():
     return {"product": "CosmoSelf", "model_port": os.getenv("COSMOSELF_MODEL_PORT","1234"), "harness_cli": bool(shutil.which("dsh")), "vault": str(VAULT), "demo": DEMO, "demo_language": os.getenv("COSMOS_DEMO_LANGUAGE") if DEMO else None, "enabled": enabled_connections(),
             "cli": {key: bool(shutil.which(tool)) for key, tool in local_setup.TOOLS.items()},
             "mcp": {"command": sys.executable,
                     "args": ["-X", "utf8", str(ROOT / "mcp_archive.py")],
-                    "env": {"KNOWLEDGE_VAULT": str(VAULT), "KNOWLEDGE_STATE": str(DATA)}}}
+                    "env": {"KNOWLEDGE_VAULT": str(VAULT), "KNOWLEDGE_STATE": str(DATA), "KNOWLEDGE_CONTACTS":str(CONTACTS)}}}
 
 
 
@@ -1484,6 +1502,7 @@ class Request(BaseHTTPRequestHandler):
                   "/ui.js": ("ui.js", "text/javascript"), "/i18n.js": ("i18n.js", "text/javascript"),
                   "/connectors.js": ("connectors.js", "text/javascript"),
                   "/model-channels.js": ("model-channels.js", "text/javascript"),
+                  "/orbit.js": ("orbit.js","text/javascript"), "/orbit.css": ("orbit.css","text/css"),
                   "/desktop-ui.js": ("desktop-ui.js", "text/javascript"), "/desktop-ui.css": ("desktop-ui.css", "text/css"),
                   "/setup.js": ("setup.js", "text/javascript"), "/files.js": ("files.js", "text/javascript"), "/glass.css": ("glass.css", "text/css"),
                   "/graph.js": ("graph.js", "text/javascript"), "/graph-layout.js": ("graph-layout.js", "text/javascript"),
@@ -1541,6 +1560,12 @@ class Request(BaseHTTPRequestHandler):
                 hidden = {item["path"] for item in state.get("trash", {}).values()}
                 receipt = visible_report(receipt, source, hidden, trashed_keys(state))
             self.send(receipt)
+        elif route == "/api/agent/source":
+            self.send(agent_note(get("path")))
+        elif route == "/api/agent/config":
+            self.send(vault_chat.settings(DATA))
+        elif route == "/api/agent/chats":
+            self.send(vault_chat.history(DATA, get("thread") or None))
         elif route == "/api/setup":
             self.send(setup_status())
         elif route == "/api/models":
@@ -1604,7 +1629,11 @@ class Request(BaseHTTPRequestHandler):
         if DEMO and route in ("/api/sync", "/api/tencent-auth", "/api/files/scan", "/api/files/folder", "/api/files/add", "/api/setup/login", "/api/chatgpt-snapshot"):
             self.send({"error": "External sources are disabled in the demo workspace."}, 403)
             return
-        if route == "/api/setup/check":
+        if route == "/api/agent/config":
+            self.send(vault_chat.configure(DATA, payload, atomic))
+        elif route == "/api/agent/ask":
+            self.send(vault_chat.ask(DATA, payload, agent_snapshot, agent_note, os.getenv("COSMOSELF_PERSONA","")))
+        elif route == "/api/setup/check":
             key = payload["source"]
             self.send({"status": local_setup.check_cli(key)} if not DEMO else {"status": "demo"})
         elif route == "/api/setup/harness":

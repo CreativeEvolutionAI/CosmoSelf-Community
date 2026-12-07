@@ -26,8 +26,14 @@ def start():
     os.environ.update(KNOWLEDGE_VAULT=profile["vault"], KNOWLEDGE_STATE=str(state),
                       KNOWLEDGE_CONTACTS=str(state / "Connections"), KNOWLEDGE_PORT=str(profile.get("port",0)),
                       COSMOSELF_DESKTOP="1", PYTHONDONTWRITEBYTECODE="1")
+    import vault_chat
+    vault_chat.KEYS.update(profile.get("keys",{}))
+    os.environ["COSMOSELF_PERSONA"]=profile["name"]+" "+profile.get("role","")
     def watch_parent():
-        sys.stdin.buffer.read()
+        for line in sys.stdin.buffer:
+            update=json.loads(line)
+            if "keys" in update:
+                vault_chat.KEYS=dict(update["keys"])
         os._exit(0)
     threading.Thread(target=watch_parent, daemon=True).start()
     import server

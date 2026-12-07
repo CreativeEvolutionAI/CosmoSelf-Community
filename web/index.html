@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/glass.css">
   <link rel="stylesheet" href="/contacts.css">
   <link rel="stylesheet" href="/desktop-ui.css">
+  <link rel="stylesheet" href="/orbit.css">
   <script src="/vendor/markdown-it.min.js" defer></script>
   <script src="/vendor/d3.min.js" defer></script>
   <script type="module" src="/app.js"></script>
@@ -83,7 +84,7 @@
               <div class="quick-actions">
                 <button id="favorite" class="button compact"></button>
                 <button id="edit" class="button compact"><span data-icon="edit"></span><span data-i="edit">编辑</span></button>
-                <button id="ask-open" type="button" class="button compact" data-i="askModel"></button>
+                <button id="ask-open" type="button" class="button compact" data-i="askOrbit"></button>
                 <button id="copy" class="button compact"><span data-icon="copy"></span><span data-i="copy">复制给 AI</span></button>
                 <button id="record-export" class="button compact"><span data-icon="import"></span><span data-i="exportContent">导出内容</span></button>
                 <button id="record-files" class="button compact" hidden><span data-icon="folder"></span><span data-i="chatFiles">对话产出物</span></button>
@@ -294,7 +295,11 @@
           </div>
         </section>
       </section>
+      <section id="orbit-page" class="orbit-page" hidden></section>
+      <section id="orbit-settings" class="orbit-settings" hidden></section>
     </main>
+    <button type="button" id="orbit-fab" class="orbit-fab"></button>
+    <aside id="orbit-drawer" class="orbit-drawer" aria-label="Orbit" hidden></aside>
   </div>
   <input type="file" id="import-file" accept=".json,application/json" hidden>
   <dialog id="setup-guide" class="setup-guide" aria-labelledby="setup-heading">
@@ -307,12 +312,7 @@
     <div class="dialog-actions"><button id="guide-refresh" class="button" data-i="setupRecheck"></button><button id="guide-start" class="button primary" data-i="setupLibrary"></button></div>
   </dialog>
   <dialog id="model-channel-dialog" class="setup-guide" aria-labelledby="runtime-title"><div class="dialog-title"><h2 id="runtime-title"></h2><button id="runtime-close" class="button" data-i="close"></button></div><p id="runtime-help"></p><code id="runtime-endpoint"></code><p id="runtime-status" aria-live="polite"></p><label><span data-i="setupModelSelect"></span><select id="runtime-model"></select></label><p><a id="runtime-doc" target="_blank" rel="noopener noreferrer" data-i="runtimeDocs"></a></p><div class="dialog-actions"><button id="runtime-recheck" class="button" data-i="setupRecheck"></button><button id="runtime-action" class="button primary"></button></div><textarea id="runtime-command" rows="4" aria-label="DeepSeek Harness command" hidden readonly></textarea></dialog>
-  <dialog id="ask-dialog" class="setup-guide" aria-labelledby="ask-heading"><div class="dialog-title"><h2 id="ask-heading" data-i="askModel"></h2><button id="ask-close" class="button compact" data-i="close"></button></div>
-    <p id="ask-title"></p><p class="soft-copy" data-i="askPrivacy"></p>
-    <label><span data-i="setupModelSelect"></span><select id="ask-model"></select></label>
-    <label><span data-i="askPrompt"></span><textarea id="ask-question" maxlength="2000" rows="2"></textarea></label>
-    <button id="ask-send" class="button primary" data-i="askSend"></button><p id="ask-response" aria-live="polite"></p>
-  </dialog>
+
   <dialog id="appearance-dialog" aria-labelledby="appearance-title">
     <div class="dialog-title"><h2 id="appearance-title" data-i="appearance">外观与语言</h2><button id="appearance-close" class="icon-button" data-aria="close"><span data-icon="close"></span></button></div>
     <label for="locale" data-i="interfaceLanguage">界面语言</label>

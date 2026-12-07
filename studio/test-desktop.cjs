@@ -13,6 +13,7 @@ async function launch(){
   const page=await app.firstWindow();
   page.setDefaultTimeout(25000);
   await page.locator('#desktop-switch').waitFor();
+  if(await page.locator('#cosmo-intro[open]').count())await page.locator('#cosmo-intro button').last().click();
   return page;
 }
 async function config(page){return page.evaluate(()=>fetch('/api/setup').then(r=>r.json()));}
@@ -26,6 +27,19 @@ async function test(){
   const demoId=(await page.evaluate(()=>window.cosmoDesktop.profiles())).active;
   const notes=await page.evaluate(()=>fetch('/api/notes?q=Macintosh').then(r=>r.json()));
   assert(notes.total>0);
+  await page.locator('[data-view=chat]').click();
+  await page.locator('#orbit-prompt').fill('Macintosh Susan Kare icons');
+  await page.locator('#orbit-send').click();
+  await page.locator('.orbit-answer .orbit-ref').first().waitFor();
+  assert((await page.locator('.orbit-response').innerText()).includes('[1]'));
+  await page.locator('[data-view=models]').click();
+  await page.locator('#orbit-provider').waitFor();
+  await page.locator('#orbit-settings button').filter({hasText:/^CLI$/}).click();
+  assert((await page.locator('#orbit-settings textarea').inputValue()).includes('knowledge_cli.py'));
+  await page.locator('[data-view=library]').click();
+  await page.locator('#orbit-fab').click();
+  await page.locator('#orbit-drawer #orbit-prompt').waitFor();
+  await page.locator('#orbit-drawer .orbit-close').click();
   await page.locator('#desktop-switch').click();
   await page.locator('[name=role-name]').fill('Demo Explorer');
   await page.locator('#desktop-manager textarea').fill('Explore industrial design.');
@@ -34,6 +48,7 @@ async function test(){
   await page.waitForFunction(()=>document.querySelector('#desktop-switch')?.textContent.includes('Demo Explorer'));
   let s=await config(page);
   assert(!s.demo);
+  assert.equal((await page.evaluate(()=>fetch('/api/agent/chats').then(r=>r.json()))).length,0);
   // Prove the backend reads the same directory selected by the desktop, even when
   // Windows returns a short path, a junction or a different drive-letter case.
   const testMarker='workspace-'+require('node:crypto').randomUUID()+'.txt';

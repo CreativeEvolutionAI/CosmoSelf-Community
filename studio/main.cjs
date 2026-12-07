@@ -1,4 +1,4 @@
-const {app,BrowserWindow,dialog,ipcMain,shell,session,Menu}=require('electron');
+const {app,BrowserWindow,dialog,ipcMain,shell,session,Menu,safeStorage}=require('electron');
 const fs=require('node:fs');
 const path=require('node:path');
 const {spawn}=require('node:child_process');
@@ -19,6 +19,13 @@ else {
   app.whenReady().then(start).catch(e=>{dialog.showErrorBox('CosmoSelf',e.message);app.quit();});
 }
 
+function keysFor(id){
+  const keys={};
+  for(const [provider,cipher] of Object.entries(store.db.secrets?.[id]||{})){
+    try{keys[provider]=safeStorage.decryptString(Buffer.from(cipher,'base64'));}catch{}
+  }
+  return keys;
+}
 function launch(profile){
   return new Promise((resolve,reject)=>{
     const env={...manager.environment(),PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1',COSMOSELF_MODEL_PORT:String(store.db.modelPort||1234)};
@@ -42,7 +49,7 @@ function launch(profile){
       if(!Number.isInteger(port)||port<1||port>65535)return;
       clearTimeout(timer);resolve({child,url:'http://127.0.0.1:'+port,port});
     });
-    child.stdin.write(JSON.stringify({...profile,port:store.db.ports?.[profile.id]||0})+'\n');
+    child.stdin.write(JSON.stringify({...profile,keys:keysFor(profile.id),port:store.db.ports?.[profile.id]||0})+'\n');
   });
 }
 async function openWorkspace(id){
@@ -105,7 +112,16 @@ function register(){
     if(u.origin!==origin||u.pathname!=='/')throw Error('Unknown workspace');
     return fn(...args);
   });}
-  handle('profiles',()=>({active:active.id,modelPort:store.db.modelPort||1234,list:store.list().map(({id,name,language,demo,vault,role})=>({id,name,language,demo,vault,role}))}));
+  handle('profiles',()=>({active:active.id,welcome:!store.db.welcomed,modelPort:store.db.modelPort||1234,list:store.list().map(({id,name,language,demo,vault,role})=>({id,name,language,demo,vault,role}))}));
+  handle('welcomeDone',()=>{store.db.welcomed=true;store.save();});
+  handle('credential',(provider,key)=>{
+    if(!['openai','deepseek'].includes(provider)||typeof key!=='string'||key.length>2048||/[\r\n]/.test(key))throw Error('Invalid API key');
+    if(!safeStorage.isEncryptionAvailable())throw Error('System credential encryption is unavailable.');
+    const all=store.db.secrets||={};
+    const entries=all[active.id]||={};
+    if(key)entries[provider]=safeStorage.encryptString(key).toString('base64');else delete entries[provider];
+    store.save();worker.stdin.write(JSON.stringify({keys:keysFor(active.id)})+'\n');
+  });
   handle('reveal',async()=>{const error=await shell.openPath(active.vault);if(error)throw Error(error);});
   handle('modelPort',async value=>{
     if(!Number.isInteger(value)||value<1||value>65535)throw Error('Use a local port between 1 and 65535.');

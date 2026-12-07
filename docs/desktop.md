@@ -1,4 +1,4 @@
-# CosmoSelf Desktop · v1.14.0
+# CosmoSelf Desktop · v1.15.0
 
 [Mac · Apple Silicon DMG](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Mac-Apple-Silicon.dmg) · [Windows x64 installer](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Windows-x64-Setup.exe)
 
@@ -21,3 +21,13 @@
 5. Download an Ollama or LM Studio installer, open it and start the vendor's service. For Ollama, the app can also pull Qwen 2.5 1.5B. For LM Studio, load a model and configure its local port. Select the model under **Channels & sync**. Open a note for local Q&A or launch Harness with the workspace's read-only MCP configuration.
 
 [English product tour](../showcase/en/README.md) · [中文功能导览](../showcase/zh-CN/README.md)
+
+### 星伴 Orbit
+
+**开始与切换角色。** 首次引导可以直接创建角色，也可以先看乔布斯示例。每个角色都有自己的文件夹、知识库、人脉和聊天记录；在左上角可切回示例。新建角色会从一篇自己的角色说明开始。
+
+**两种对话入口。** 「知识库对话」可以新建、查阅历史会话、持续追问或点开来源。「星伴」侧边栏会带入当前笔记、选中的人物或星图节点；移除上下文标签即可只问知识库。点「完整对话」可接着刚才的话题。
+
+**选择模型和连接方式。** 在「模型与 Agent 配置」为当前角色选择离线原文检索、本机模型或云端服务。离线原文检索可在安装后直接体验；本机模型需要启动 Ollama 或 LM Studio。云端需要自己的 API Key 和可用模型，桌面 App 用系统加密保存密钥。云端确认覆盖本次问题、角色说明、最多三轮历史和最多五段命中的原文。可以复制当前角色的 MCP JSON 或 CLI 命令给其他研究工具。
+
+**Orbit in English.** Choose **Knowledge chat** for persistent conversations or open **Orbit** beside a note, person or star map. Click a source to inspect the original. Pick **Models & agents** to change this role’s provider or copy a CLI / MCP connection. Offline search is available immediately. Local inference needs a running model. Cloud processing requires your provider key and confirmation for each request.

@@ -16,6 +16,19 @@ export async function installDesktop(canSwitch){
   let data=await api.profiles(),tab='profiles',timer=0;
   const refreshChip=()=>{const name=data.list.find(p=>p.id===data.active)?.name;
     chip.textContent=(pick('角色与知识库','Roles & libraries'))+' · '+name;};
+  if(data.welcome){
+    const intro=el('dialog');intro.id='cosmo-intro';intro.className='orbit-intro';
+    const art=el('div','','orbit-intro-art');art.setAttribute('aria-hidden','true');art.append(el('i'),el('b'),el('span'));
+    const title=el('h2',pick('从一颗星，开始你的宇宙','Start with a single star'));
+    const copy=el('p',pick('跟随乔布斯的笔记认识星图，或直接建立属于你的角色和知识库。','Explore the Jobs archive, or begin with a role and a library of your own.'));
+    const start=btn(pick('开始我的角色','Start my own role'),async()=>{
+      await api.welcomeDone();intro.close();show();const input=body.querySelector('[name=role-name]');input.scrollIntoView({block:'center'});input.focus();
+    });start.classList.add('primary');
+    const explore=btn(pick('浏览乔布斯示例','Explore the Jobs archive'),async()=>{await api.welcomeDone();intro.close();});
+    const actions=el('div','','actions');actions.append(start,explore);
+    intro.append(art,title,copy,actions);document.body.append(intro);intro.showModal();
+    intro.addEventListener('cancel',()=>api.welcomeDone());
+  }
   refreshChip(); new MutationObserver(refreshChip).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   function show(which='profiles'){
     if(!dialog.open)dialog.showModal();

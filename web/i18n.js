@@ -1,4 +1,7 @@
 const labels = {
+  chat:['知识库对话','Knowledge chat'],chatHelp:['与星伴一起查找原文、比较线索，并继续追问。','Find original notes, compare evidence and keep exploring with Orbit.'],
+  models:['模型与 Agent 配置','Models & agents'],modelsHelp:['选择本角色的推理方式，为其他产品连接知识库。','Choose how this role processes questions and connect external agents.'],
+  askOrbit:['与这篇笔记对话','Chat with this note'],
   runtimeChannels:['本地模型与 Agent 渠道','Local models & agent channels'],
   runtimeDocs:['官方设置说明','Official setup guide'],runtimeHarness:['只读笔记工具与本机推理','Read-only note tools and local inference'],
   runtimeLM:['通过本机兼容 API 阅读笔记','Read notes through a local compatible API'],runtimeOllama:['检测本机权重，按笔记提问','Detect local weights and ask about a note'],

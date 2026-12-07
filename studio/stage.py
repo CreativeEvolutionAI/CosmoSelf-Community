@@ -17,7 +17,7 @@ args = parser.parse_args()
 if target.exists():
     shutil.rmtree(target)
 target.mkdir()
-for name in ("artifacts", "codex_source", "contacts", "desktop_platform", "file_exports",
+for name in ("knowledge_cli", "vault_chat", "artifacts", "codex_source", "contacts", "desktop_platform", "file_exports",
              "history_source", "library", "local_setup", "mcp_archive", "relationships", "server", "sources"):
     shutil.copyfile(root / (name + ".py"), target / (name + ".py"))
 shutil.copyfile(root / "studio/worker.py", target / "worker.py")

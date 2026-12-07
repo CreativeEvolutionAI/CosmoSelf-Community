@@ -18,9 +18,9 @@ const statusText=key=>({
 })[key];
 const noteModelHelp=()=>pick('启动 Ollama 或 LM Studio 的本地服务并加载模型，再点「重新检测」。也可在支持 MCP 的助手中使用笔记。','Load a local model in Ollama or LM Studio, start its local server and detect again. You can also use your notes in a desktop assistant that supports MCP.');
 
-export function installGuide({api,notify,applyLanguage,openLibrary,getRecord}){
-  const dialog=el('setup-guide'),askDialog=el('ask-dialog');
-  let config=null, modelList=[], request=0, askRequest=0, selectedNote=null;
+export function installGuide({api,notify,applyLanguage,openLibrary,askPage}){
+  const dialog=el('setup-guide');
+  let config=null, modelList=[], request=0;
   const checks=new Map();
   let loginWatch=0;
   dialog.addEventListener('close',()=>loginWatch++);
@@ -143,31 +143,7 @@ export function installGuide({api,notify,applyLanguage,openLibrary,getRecord}){
     try{await navigator.clipboard.writeText(JSON.stringify({mcpServers:{cosmos:config.mcp}},null,2));notify(pick('已复制 MCP 配置','MCP configuration copied'));}
     catch{notify(pick('请查看 README 的 MCP 配置步骤','See the MCP instructions in the README'));}
   };
-  el('ask-open').onclick=async()=>{
-    selectedNote=getRecord();if(!selectedNote) return;
-    const id=++askRequest;
-    el('ask-title').textContent=selectedNote.title;
-    el('ask-question').value='';el('ask-response').textContent=t('loading');el('ask-model').replaceChildren();
-    el('ask-send').disabled=true;askDialog.showModal();
-    try{
-      const {models}=await api('/api/models');if(id!==askRequest) return;
-      el('ask-model').replaceChildren(...models.map(m=>new Option(m,m)));
-      const previous=localStorage.getItem('cosmos-ollama-model');
-      if(models.includes(previous)) el('ask-model').value=previous;
-      el('ask-response').textContent=models.length?'':noteModelHelp();el('ask-send').disabled=!models.length;
-    }catch(e){if(id===askRequest) el('ask-response').textContent=e.message;}
-  };
-  el('ask-close').onclick=()=>askDialog.close();
-  askDialog.addEventListener('close',()=>{askRequest++;});
-  el('ask-send').onclick=async()=>{
-    const question=el('ask-question').value.trim();if(!question){el('ask-question').focus();return;}
-    const model=el('ask-model').value,id=++askRequest;
-    localStorage.setItem('cosmos-ollama-model',model);el('ask-send').disabled=true;el('ask-response').textContent=t('loading');
-    try{const answer=await api('/api/models/ask',{model,question,path:selectedNote.path,language});
-      if(id===askRequest) el('ask-response').textContent=answer.answer;}
-    catch(e){if(id===askRequest) el('ask-response').textContent=e.message;}
-    finally{if(id===askRequest) el('ask-send').disabled=false;}
-  };
+  el('ask-open').onclick=askPage;
   api('/api/setup').then(workspace=>{
     config=workspace;
     if(config.demo && !localStorage.getItem('archive-language')) applyLanguage(config.demo_language || 'en');

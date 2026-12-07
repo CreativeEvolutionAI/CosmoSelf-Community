@@ -15,6 +15,12 @@ Local models and CLIs are optional. Open **Roles & libraries → Components & CL
 
 [All 11 feature demos](showcase/en/README.md) · [Release notes](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest) · [简体中文](README.zh-CN.md)
 
+### Talk to a role’s library
+
+Open **Knowledge chat** to start or resume a conversation. Orbit finds relevant notes and people cards in the active role and links back to its evidence. From a document or a star map, open the **Orbit** sidebar to ask about the current page. Expand into full chat to continue the same conversation.
+
+**Models & agents** supports offline passage search, Ollama, LM Studio and bring-your-own-key DeepSeek or OpenAI cloud models. Each cloud request asks for confirmation. Copy a read-only MCP configuration or CLI command scoped to the role. The animated first-run guide offers the Jobs sample or a clean personal role.
+
 ### Inside the Steve Jobs archive
 
 **Follow a question from a memory to a source, a collaborator and a product.** Why did type matter on the original Macintosh? At Stanford, Jobs recalled studying calligraphy. The Computer History Museum names Susan Kare as the designer of Mac icons and fonts. Open both records in CosmoSelf and follow the links: two perspectives on one machine, each with its own author.

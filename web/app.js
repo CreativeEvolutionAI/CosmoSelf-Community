@@ -1,3 +1,4 @@
+import {installOrbit} from './orbit.js';
 import {installDesktop} from './desktop-ui.js';
 import {installModelChannels} from './model-channels.js';
 import {installGuide} from './setup.js';
@@ -19,14 +20,14 @@ const channelIds = ['codex','chatgpt','lark','tencent','history','imports'];
 const recordSources = ['obsidian', ...channelIds];
 const recordPicks=new Map(),trashPicks=new Set();
 let managingRecords=false,selectionScope='';
-const navItems = [['all','grid'],['library','book'],['graph','people'],['contacts','graph'],['meetings','link'],
-  ['artifacts','folder'],['favorites','star'],['sync','plug'],['trash','trash']];
+const navItems = [['all','grid'],['library','book'],['chat','chatgpt'],['graph','people'],['contacts','graph'],['meetings','link'],
+  ['artifacts','folder'],['favorites','star'],['sync','plug'],['models','plug'],['trash','trash']];
 const includes = (list,value) => list.includes(value);
 const route = (path, params) => path + '?' + new URLSearchParams(params);
 const num = value => new Intl.NumberFormat(locale()).format(value);
 const browser = navigator.userAgent.includes('ArchiveDesktop');
 const hasInput = () => $('query').value.trim() || state.tag;
-const special = () => ['sync','graph','contacts','meetings','trash','artifacts'].includes(state.view);
+const special = () => ['sync','graph','contacts','meetings','trash','artifacts','chat','models'].includes(state.view);
 function recordChannel(record) {
   return record.provider==='manual' ? t('manualRecord') : channelName(record.provider || record.source);
 }
@@ -61,6 +62,16 @@ const contacts = new ContactsUniverse({api, openGraph:()=>showView('graph')});
 $('graph-contacts').onclick=()=>showView('contacts');
 const meetings = new MeetingBrowser({api,open:openFromView,error:handleError,notify});
 const files = new FileLibrary({api,notify,openNote:openFromView});
+
+const orbit=installOrbit({api,go:view=>showView(view),openNote:openFromView,notify,context:()=>{
+  if(state.view==='contacts'){
+    const p=contacts.people?.get(contacts.state.person);
+    return {title:p?.name||t('contacts'),path:p?.cards?.length?'people:'+p.cards[0]:'',text:$('contacts-panel').innerText.slice(0,600)};
+  }
+  if(state.view==='graph')return {title:graph.selection?.title||t('graph'),path:graph.selection?.cluster?'':(graph.selection?.path||graph.focus||''),text:$('graph-inspector').innerText.slice(0,600)};
+  if(!special()&&state.selection)return {title:state.selection.title,path:state.selection.path,text:state.selection.title};
+  return {title:t(state.view),text:(state.view==='meetings'?$('meeting-rows'):document.querySelector('.main > section:not([hidden])'))?.innerText.slice(0,600)||t(state.view)};
+}});
 
 function errorText(error) {
   if (language !== 'en') return error.message ? pick(error.message,error.message) : t('genericError');
@@ -155,6 +166,7 @@ function renderNav() {
   const isSource = includes(recordSources,state.view);
   $('page-title').textContent = isSource ? channelName(state.view) : t(state.view);
   $('page-description').textContent = t(state.view==='obsidian' ? 'obsidianHelp' : state.view==='history' ? 'historyHelp' : isSource ? 'sourceHelp' : state.view + 'Help');
+  orbit.view(state.view);
   $('folder-pane').hidden = state.view !== 'library';
   $('workspace').hidden = special();
   $('connections').hidden = state.view !== 'sync';
@@ -164,7 +176,7 @@ function renderNav() {
   $('trash-view').hidden = state.view !== 'trash';
   $('files-view').hidden = state.view !== 'artifacts';
   $('add-note').hidden = special() && state.view !== 'meetings';
-  $('sync-all').hidden = ['obsidian','imports','trash','artifacts','contacts'].includes(state.view);
+  $('sync-all').hidden = ['obsidian','imports','trash','artifacts','contacts','chat','models'].includes(state.view);
   $('sync-all').disabled = !state.token || syncCenter.submitting;
   $('sync-all').querySelector('[data-i]').textContent = t(state.view==='sync' ? 'syncStartAll' : 'syncNow');
   $('connection-link').textContent = t(state.status ? 'local' : 'disconnected');
@@ -193,6 +205,7 @@ async function showView(view, preserve = false, fileScope='', fileTrash=false) {
   ++state.loadSerial;
   if (view === 'library') loadFolders();
   renderNav();
+  if (view==='chat'||view==='models') return;
   if (view === 'sync') { renderConnections(); await refreshStatus(); }
   else if (view === 'graph') await graph.activate(state.status?.graph_revision);
   else if (view === 'contacts') await contacts.activate();
@@ -1314,7 +1327,7 @@ directory.load(api).then(()=>{renderList(); if(state.selection && !state.edit) p
   $('extensions').replaceChildren(node('p','soft-copy',errorText(e)),action(pick('重试','Retry'),'sync','button compact',()=>directory.load(api).catch(handleError)));
 });
 installModelChannels({api,notify,openLibrary:()=>showView('library')});
-installGuide({api,notify,openLibrary:()=>showView('library'),getRecord:()=>state.selection,applyLanguage:value=>{setLanguage(value);languageUI();}});
+installGuide({api,notify,openLibrary:()=>showView('library'),askPage:()=>orbit.sidebar(),applyLanguage:value=>{setLanguage(value);languageUI();}});
 refreshStatus();
 const entry=new URLSearchParams(location.hash.slice(1));
 const entrySource=entry.get('source'),entryBatch=entry.get('transfer');
@@ -1332,7 +1345,7 @@ if(entry.get('view')==='sync' || (channelIds.includes(entrySource) && /^[a-f0-9]
     }
     if(entry.get('section')==='connectors') $('extensions-panel').scrollIntoView({block:'start'});
   });
-} else if(['library','meetings','artifacts','graph','contacts','obsidian'].includes(entry.get('view'))){
+} else if(['library','meetings','artifacts','graph','contacts','obsidian','chat','models'].includes(entry.get('view'))){
   showView(entry.get('view'),true).catch(handleError);
 } else {
   loadList({reset:true}).then(()=>{
