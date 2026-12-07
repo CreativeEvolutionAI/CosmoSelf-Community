@@ -1,0 +1,51 @@
+{
+  "name": "cosmoself-desktop",
+  "productName": "CosmoSelf",
+  "version": "1.14.0",
+  "description": "A local desktop workspace for knowledge and people",
+  "author": "CosmoSelf contributors",
+  "license": "MIT",
+  "main": "main.cjs",
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.65.2"
+  },
+  "build": {
+    "appId": "org.cosmoself.community",
+    "productName": "CosmoSelf",
+    "asar": true,
+    "npmRebuild": false,
+    "files": [
+      "*.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "stage",
+        "to": "workspace"
+      }
+    ],
+    "directories": {
+      "output": "out"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "icon": "../desktop/Archive.icns",
+      "identity": null,
+      "minimumSystemVersion": "14.0",
+      "artifactName": "CosmoSelf-Mac-Apple-Silicon.dmg"
+    },
+    "win": {
+      "target": "nsis",
+      "artifactName": "CosmoSelf-Windows-x64-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true
+    }
+  }
+}

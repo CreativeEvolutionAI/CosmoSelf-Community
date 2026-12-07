@@ -8,3 +8,7 @@ runtime/
 .env.*
 *.sqlite*
 *.log
+
+studio/node_modules/
+studio/out/
+studio/stage/

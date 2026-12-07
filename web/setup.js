@@ -39,7 +39,7 @@ export function installGuide({api,notify,applyLanguage,openLibrary,getRecord}){
     el('guide-vault').textContent=config.vault;
     el('guide-vault-help').textContent=config.demo
       ?pick('打开乔布斯公开档案，从时间线进入 Macintosh 团队、产品决策和史料。带有「模拟」标记的内容为教学练习。','Explore the Steve Jobs public archive. Start with the timeline, follow a collaborator and check the source. Simulations are labeled as study exercises.')
-      :pick('可以直接阅读、搜索和编辑 Markdown。切换目录时用 quickstart.py --vault 启动对应工作区。','Read, search and edit your Markdown immediately. Use quickstart.py --vault to open a different folder.');
+      :pick('可以直接阅读、搜索和编辑 Markdown。桌面版可在左上角切换角色和知识库。','Read, search and edit your Markdown immediately. In the desktop app, switch workspaces above the sidebar.');
     const rows=[];
     for(const key of ['codex','lark','tencent','history','files']){
       const tool=cliHelp[key],row=document.createElement('div');row.className='guide-source';
@@ -172,7 +172,7 @@ export function installGuide({api,notify,applyLanguage,openLibrary,getRecord}){
     config=workspace;
     if(config.demo && !localStorage.getItem('archive-language')) applyLanguage(config.demo_language || 'en');
     document.documentElement.classList.toggle('demo-workspace', config.demo);
-    if(localStorage.getItem(seenKey()) || (location.hash && location.hash!=='#view=graph')) return;
+    if(window.cosmoDesktop || localStorage.getItem(seenKey()) || (location.hash && location.hash!=='#view=graph')) return;
     const opening=el('cosmos-opening');
     if(opening.open) opening.addEventListener('close',show,{once:true});
     else show();

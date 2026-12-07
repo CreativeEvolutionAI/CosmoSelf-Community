@@ -1,3 +1,4 @@
+import {installDesktop} from './desktop-ui.js';
 import {installModelChannels} from './model-channels.js';
 import {installGuide} from './setup.js';
 import {language,setLanguage,locale,t,pick,format,shortTime,longTime,translate} from './i18n.js';
@@ -1369,3 +1370,5 @@ async function pollReader(){
   finally {setTimeout(pollReader,12000);}
 }
 setTimeout(pollReader,12000);
+
+installDesktop(canSwitch).catch(handleError);

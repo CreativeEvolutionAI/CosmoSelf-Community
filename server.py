@@ -56,7 +56,7 @@ CONNECTORS = json.loads((ROOT / "web/connectors.json").read_text(encoding="utf-8
 IMPORT_PROVIDERS = {entry["id"] for entry in CONNECTORS["providers"]} | {"other"}
 DEMO = os.environ.get("COSMOS_DEMO") == "1"
 SETTINGS = DATA / "connections.json"
-ARTIFACTS = artifacts.Artifacts(VAULT, DATA, [] if DEMO else artifacts.local_roots(ROOT.parent),
+ARTIFACTS = artifacts.Artifacts(VAULT, DATA, [] if DEMO or os.getenv("COSMOSELF_DESKTOP") else artifacts.local_roots(ROOT.parent),
                                 DATA / "Downloads" if DEMO else None)
 
 
@@ -1484,6 +1484,7 @@ class Request(BaseHTTPRequestHandler):
                   "/ui.js": ("ui.js", "text/javascript"), "/i18n.js": ("i18n.js", "text/javascript"),
                   "/connectors.js": ("connectors.js", "text/javascript"),
                   "/model-channels.js": ("model-channels.js", "text/javascript"),
+                  "/desktop-ui.js": ("desktop-ui.js", "text/javascript"), "/desktop-ui.css": ("desktop-ui.css", "text/css"),
                   "/setup.js": ("setup.js", "text/javascript"), "/files.js": ("files.js", "text/javascript"), "/glass.css": ("glass.css", "text/css"),
                   "/graph.js": ("graph.js", "text/javascript"), "/graph-layout.js": ("graph-layout.js", "text/javascript"),
                   "/graph-inspector.js": ("graph-inspector.js", "text/javascript"), "/graph-painter.js": ("graph-painter.js", "text/javascript"),
@@ -1769,6 +1770,7 @@ class Request(BaseHTTPRequestHandler):
 
 
 def main():
+    global PORT, HOST, URL
     parser = argparse.ArgumentParser(description="本机 Obsidian 同步服务")
     sub = parser.add_subparsers(dest="command")
     search = sub.add_parser("search")
@@ -1818,7 +1820,16 @@ def main():
                     save_transfer(state, channel, result)
             save_state(state)
             resume = [key for key in state.get("full_pending", {}) if key in INTERVALS and key in enabled_connections()]
-        with ThreadingHTTPServer(("127.0.0.1", PORT), Request) as server:
+        try:
+            listener = ThreadingHTTPServer(("127.0.0.1", PORT), Request)
+        except OSError:
+            if not PORT or not os.getenv("COSMOSELF_DESKTOP"):
+                raise
+            listener = ThreadingHTTPServer(("127.0.0.1", 0), Request)
+        with listener as server:
+            PORT = server.server_port
+            HOST = f"127.0.0.1:{PORT}"
+            URL = f"http://{HOST}"
             if DEMO and os.getenv("COSMOS_DEMO_LANGUAGE") in ("zh", "en"):
                 marker = DATA / ".persona-initialized"
                 if not marker.exists():
@@ -1833,6 +1844,8 @@ def main():
             if resume:
                 start_sync(resume, None, retry_partial=True,scheduled=True)
             threading.Thread(target=schedule, daemon=True).start()
+            if os.getenv("COSMOSELF_DESKTOP"):
+                print(json.dumps({"desktop_port": PORT}), flush=True)
             print(f"知识同步管理台 {URL}", flush=True)
             server.serve_forever()
 

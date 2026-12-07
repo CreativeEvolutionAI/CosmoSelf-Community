@@ -1,0 +1,38 @@
+name: Desktop installers
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'studio/**'
+      - '.github/workflows/desktop-release.yml'
+permissions:
+  contents: read
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python studio/stage.py
+      - run: npm ci --no-audit --no-fund
+        working-directory: studio
+      - run: npx electron-builder --win nsis --x64 --publish never
+        working-directory: studio
+      - name: Install and exercise the actual desktop app
+        shell: pwsh
+        run: |
+          $installer = (Resolve-Path studio/out/CosmoSelf-Windows-x64-Setup.exe).Path
+          $dest = "$env:LOCALAPPDATA\CosmoSelf-CI"
+          $p = Start-Process -FilePath $installer -ArgumentList "/S /D=$dest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer failed" }
+          node studio/test-desktop.cjs "$dest\CosmoSelf.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CosmoSelf-Windows-Installer
+          path: studio/out/CosmoSelf-Windows-x64-Setup.exe

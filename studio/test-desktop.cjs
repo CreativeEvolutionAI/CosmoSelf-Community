@@ -1,0 +1,66 @@
+const {_electron}=require('playwright-core');
+const {strict:assert}=require('node:assert');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+const home=fs.mkdtempSync(path.join(os.tmpdir(),'CosmoSelf packaged QA '));
+const existing=fs.mkdtempSync(path.join(os.tmpdir(),'Existing Markdown '));
+fs.writeFileSync(path.join(existing,'Existing.md'),'# An existing note\n');
+const executablePath=process.argv[2];
+let app;
+async function launch(){
+  app=await _electron.launch({executablePath,args:['--user-data-dir='+home,'--lang=en-US'],timeout:60000});
+  const page=await app.firstWindow();
+  page.setDefaultTimeout(25000);
+  await page.locator('#desktop-switch').waitFor();
+  return page;
+}
+async function config(page){return page.evaluate(()=>fetch('/api/setup').then(r=>r.json()));}
+async function switchTo(page,id){
+  await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.evaluate(id=>{window.cosmoDesktop.switch(id).catch(()=>{});},id)]);
+  await page.locator('#desktop-switch').waitFor();
+}
+async function test(){
+  let page=await launch();
+  assert((await config(page)).demo);
+  const demoId=(await page.evaluate(()=>window.cosmoDesktop.profiles())).active;
+  const notes=await page.evaluate(()=>fetch('/api/notes?q=Macintosh').then(r=>r.json()));
+  assert(notes.total>0);
+  await page.locator('#desktop-switch').click();
+  await page.locator('[name=role-name]').fill('Demo Explorer');
+  await page.locator('#desktop-manager textarea').fill('Explore industrial design.');
+  await page.locator('#desktop-manager select').first().selectOption('en');
+  await page.locator('#desktop-manager button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#desktop-switch')?.textContent.includes('Demo Explorer'));
+  let s=await config(page);
+  assert(!s.demo);assert(s.vault.startsWith(home));
+  const personalId=(await page.evaluate(()=>window.cosmoDesktop.profiles())).active;
+  const contacts=await page.evaluate(()=>fetch('/api/contacts').then(r=>r.json()));
+  assert(contacts.people.some(p=>p.name==='Demo Explorer'));assert(!contacts.people.some(p=>p.name==='Steve Jobs'));
+  await page.locator('#add-note').click();
+  await page.locator('#new-title').fill('Observations from Monday');
+  await page.locator('#new-text').fill('A new document in my own role.');
+  await page.locator('#create-form button[type=submit]').click();
+  await page.waitForFunction(()=>!document.querySelector('#new-dialog').open);
+  assert((await page.evaluate(()=>fetch('/api/notes?q=Observations%20from%20Monday').then(r=>r.json()))).total>0);
+  await switchTo(page,demoId);
+  assert.equal((await page.evaluate(()=>fetch('/api/notes?q=Observations%20from%20Monday').then(r=>r.json()))).total,0);
+  await switchTo(page,personalId);
+  await page.locator('#desktop-switch').click();
+  await page.getByRole('button',{name:'Components & CLIs'}).click();
+  await page.getByText('DeepSeek Harness',{exact:true}).waitFor();
+  assert((await page.evaluate(()=>window.cosmoDesktop.components())).some(c=>c.id==='model'));
+  await page.locator('#desktop-manager header button').click();
+  await app.close();page=await launch();s=await config(page);assert(!s.demo);
+  assert.equal((await page.evaluate(()=>window.cosmoDesktop.profiles())).active,personalId);
+  assert((await page.evaluate(()=>fetch('/api/notes?q=Observations%20from%20Monday').then(r=>r.json()))).total>0);
+  await app.evaluate(({dialog},folder)=>{dialog.showOpenDialog=async()=>({canceled:false,filePaths:[folder]});},existing);
+  await page.locator('#desktop-switch').click();await page.locator('[name=role-name]').fill('Archive Reader');
+  await page.locator('#desktop-manager select').last().selectOption('existing');
+  await page.locator('#desktop-manager button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#desktop-switch')?.textContent.includes('Archive Reader'));
+  assert.equal(fs.realpathSync((await config(page)).vault),fs.realpathSync(existing));
+  assert.equal(fs.readFileSync(path.join(existing,'Existing.md'),'utf8'),'# An existing note\n');
+  console.log('PASS packaged UI: sample, role creation, person graph, new document, isolated switch, component UI, persistence, external vault.');
+}
+test().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(app)await app.close().catch(()=>{});});
