@@ -33,7 +33,7 @@ async function test(){
   await page.locator('#desktop-manager button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#desktop-switch')?.textContent.includes('Demo Explorer'));
   let s=await config(page);
-  assert(!s.demo);assert(s.vault.startsWith(home));
+  assert(!s.demo);assert(fs.realpathSync(s.vault).startsWith(fs.realpathSync(home)+path.sep));
   const personalId=(await page.evaluate(()=>window.cosmoDesktop.profiles())).active;
   const contacts=await page.evaluate(()=>fetch('/api/contacts').then(r=>r.json()));
   assert(contacts.people.some(p=>p.name==='Demo Explorer'));assert(!contacts.people.some(p=>p.name==='Steve Jobs'));
@@ -48,7 +48,7 @@ async function test(){
   await switchTo(page,personalId);
   await page.locator('#desktop-switch').click();
   await page.getByRole('button',{name:'Components & CLIs'}).click();
-  await page.getByText('DeepSeek Harness',{exact:true}).waitFor();
+  await page.locator('#desktop-manager').getByText('DeepSeek Harness',{exact:true}).waitFor();
   assert((await page.evaluate(()=>window.cosmoDesktop.components())).some(c=>c.id==='model'));
   await page.locator('#desktop-manager header button').click();
   await app.close();page=await launch();s=await config(page);assert(!s.demo);

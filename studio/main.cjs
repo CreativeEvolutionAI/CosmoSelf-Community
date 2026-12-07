@@ -8,7 +8,7 @@ const {components}=require('./components.cjs');
 const win=process.platform==='win32';
 const root=app.isPackaged?path.join(process.resourcesPath,'workspace'):path.join(__dirname,'stage');
 const python=path.join(root,'python',win?'python.exe':'bin/python3');
-let window,store,manager,active,worker,origin='',switching=false,quitting=false;
+let harness,window,store,manager,active,worker,origin='',switching=false,quitting=false;
 const children=new Set();
 function stop(child){if(child){child.stdin?.end(); if(child.exitCode===null)child.kill();}}
 app.on('before-quit',()=>{quitting=true;for(const child of children)stop(child);});
@@ -21,7 +21,7 @@ else {
 
 function launch(profile){
   return new Promise((resolve,reject)=>{
-    const env={...manager.environment(),PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1'};
+    const env={...manager.environment(),PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1',COSMOSELF_MODEL_PORT:String(store.db.modelPort||1234)};
     delete env.PYTHONHOME;delete env.PYTHONPATH;
     const child=spawn(python,['-B','-X','utf8',path.join(root,'worker.py')],{cwd:root,env,windowsHide:true,stdio:['pipe','pipe','pipe']});
     children.add(child);
@@ -60,6 +60,7 @@ async function openWorkspace(id){
     (store.db.ports||={})[id]=pending.port;
     store.save();
     stop(old.child);
+    if(harness){harness.kill();harness=null;}
   }catch(e){
     worker=old.child;origin=old.origin;active=old.profile;
     if(pending)stop(pending.child);
@@ -104,7 +105,13 @@ function register(){
     if(u.origin!==origin||u.pathname!=='/')throw Error('Unknown workspace');
     return fn(...args);
   });}
-  handle('profiles',()=>({active:active.id,list:store.list().map(({id,name,language,demo,vault,role})=>({id,name,language,demo,vault,role}))}));
+  handle('profiles',()=>({active:active.id,modelPort:store.db.modelPort||1234,list:store.list().map(({id,name,language,demo,vault,role})=>({id,name,language,demo,vault,role}))}));
+  handle('reveal',async()=>{const error=await shell.openPath(active.vault);if(error)throw Error(error);});
+  handle('modelPort',async value=>{
+    if(!Number.isInteger(value)||value<1||value>65535)throw Error('Use a local port between 1 and 65535.');
+    const old=store.db.modelPort;store.db.modelPort=value;
+    try{await openWorkspace(active.id);}catch(e){store.db.modelPort=old;store.save();throw e;}
+  });
   handle('switch',id=>openWorkspace(id));
   handle('create',async({name,role,language,existing})=>{
     let folder;
@@ -123,6 +130,33 @@ function register(){
     const file=manager.installer(id);
     if(!file||!fs.existsSync(file))throw Error('Download the installer first');
     const error=await shell.openPath(file);if(error)throw Error(error);
+  });
+  handle('harness',async()=>{
+    if(harness && harness.exitCode===null)throw Error('Harness is already running for this workspace.');
+    const patch=path.join(active.state,'cosmoself.patch.yml');
+    if(!fs.existsSync(patch))throw Error('Choose a model to generate your workspace configuration first.');
+    const cli=manager.locate('dsh');
+    if(!cli)throw Error('Install or link DeepSeek Harness in Components & CLIs.');
+    const args=['web','--host','127.0.0.1','--port','0','--patch',patch];
+    let exe=cli;
+    if(win && /\.(cmd|bat)$/i.test(cli)){
+      const manifest=path.join(path.dirname(cli),'node_modules','@deepseek-ai','dsh','package.json');
+      if(!fs.existsSync(manifest))throw Error('Install the managed CLI in Components & CLIs.');
+      args.unshift(path.resolve(path.dirname(manifest),JSON.parse(fs.readFileSync(manifest)).bin.dsh));
+      exe=fs.existsSync(manager.nodeExe)?manager.nodeExe:'node.exe';
+    }
+    const env={...manager.environment(),COSMOSELF_LOCAL_KEY:'local'};
+    const proc=spawn(exe,args,{env,windowsHide:true,stdio:['pipe','ignore','pipe']});
+    harness=proc;children.add(proc);
+    let issue='';
+    proc.stderr.on('data',chunk=>issue=chunk.toString().trim().split('\n').at(-1).slice(-240));
+    await new Promise((resolve,reject)=>{
+      const timer=setTimeout(resolve,1100);
+      proc.once('error',e=>{clearTimeout(timer);children.delete(proc);if(harness===proc)harness=null;reject(e);});
+      proc.once('exit',code=>{clearTimeout(timer);children.delete(proc);if(harness===proc)harness=null;
+        if(code)reject(Error(issue||'Harness stopped'));else resolve();});
+    });
+    return true;
   });
   handle('link',async id=>{
     if(!manager.tools.includes(id))throw Error('Unknown CLI');

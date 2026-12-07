@@ -17,7 +17,10 @@
     "asar": true,
     "npmRebuild": false,
     "files": [
-      "*.cjs",
+      "main.cjs",
+      "profiles.cjs",
+      "components.cjs",
+      "preload.cjs",
       "package.json"
     ],
     "extraResources": [
@@ -39,13 +42,15 @@
     },
     "win": {
       "target": "nsis",
-      "artifactName": "CosmoSelf-Windows-x64-Setup.exe"
+      "artifactName": "CosmoSelf-Windows-x64-Setup.exe",
+      "icon": "icon.ico"
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
       "runAfterFinish": true,
       "createDesktopShortcut": true
-    }
+    },
+    "afterPack": "./sign-mac.cjs"
   }
 }

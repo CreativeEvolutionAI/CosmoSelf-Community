@@ -34,6 +34,7 @@ export async function installDesktop(canSwitch){
       else row.append(btn(pick('进入','Open'),async()=>{if(canSwitch())await api.switch(p.id);}));
       body.append(row);
     }
+    body.append(btn(pick('在文件夹中查看当前知识库','Show current library in folder'),()=>api.reveal()));
     body.append(el('h3',pick('创建我的角色库','Create my role library')));
     const form=el('form');
     const name=el('input');name.required=true;name.maxLength=70;name.name='role-name';
@@ -57,6 +58,9 @@ export async function installDesktop(canSwitch){
     const all=await api.components();if(!dialog.open||tab!=='tools')return;
     const key=JSON.stringify(all)+language;if(key===stamp&&body.dataset.mode==='tools')return;
     stamp=key;body.dataset.mode='tools';body.replaceChildren(el('p',pick('按需安装。浏览示例和写文档可以完全离线。','Install only what you use. Browsing the sample and writing notes both work offline.')));
+    const portLabel=el('label',pick('LM Studio 本机端口','LM Studio local port'));
+    const port=el('input');port.type='number';port.min='1';port.max='65535';port.value=data.modelPort;
+    portLabel.append(port);body.append(portLabel,btn(pick('应用端口并重连','Apply port and reconnect'),()=>canSwitch()&&api.modelPort(Number(port.value))));
     for(const t of all){
       const box=el('section','','group'),row=el('div','','row');row.append(el('strong',names[t.id]),el('small',t.phase?pick(...labels[t.phase]):t.location?pick('已连接','Connected'):pick('可选','Optional')));
       box.append(row);if(t.location)box.append(el('small',t.location));

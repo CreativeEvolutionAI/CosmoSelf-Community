@@ -108,6 +108,6 @@ function components(base,settings){
     return [...tools,'model'].map(id=>({id,location:id==='model'?'':locate(id),...jobs.get(id),
       installer: Object.hasOwn(installers,id)&&fs.existsSync(path.join(downloads,installers[id][1]))}));
   }
-  return {state,start,environment,tools,installer:id=>Object.hasOwn(installers,id)?path.join(downloads,installers[id][1]):null};
+  return {state,start,environment,tools,locate,nodeExe,prefix,installer:id=>Object.hasOwn(installers,id)?path.join(downloads,installers[id][1]):null};
 }
 module.exports={components};

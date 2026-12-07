@@ -18,7 +18,7 @@ export function installModelChannels({api, notify, openLibrary}) {
     byId('runtime-endpoint').textContent='';
     byId('runtime-status').textContent=pick('正在检测本机服务…','Detecting local services…');
     const action=byId('runtime-action');
-    action.textContent=harness?pick('生成启动命令','Generate launch command'):pick('使用此模型，打开知识库','Use model and open library');
+    action.textContent=harness?(window.cosmoDesktop?pick('连接并启动 Harness','Connect & launch Harness'):pick('生成启动命令','Generate launch command')):pick('使用此模型，打开知识库','Use model and open library');
     select.replaceChildren();action.disabled=true;
     try {
       const [setup,result]=await Promise.all([api('/api/setup'),api('/api/models')]);
@@ -48,7 +48,8 @@ export function installModelChannels({api, notify, openLibrary}) {
     try{
       const result=await api('/api/setup/harness',{model});
       if(request!==revision || model!==select.value)return;
-      const field=byId('runtime-command');field.value=result.command;field.hidden=false;field.select();
+      const field=byId('runtime-command');field.value=result.command;field.hidden=false;
+      if(window.cosmoDesktop){await window.cosmoDesktop.harness();byId('runtime-status').textContent=pick('已启动本机 Harness','Local Harness launched');}else field.select();
     }catch(e){notify(e.message);}
   };
 }
