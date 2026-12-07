@@ -1,4 +1,5 @@
 import {pick,language} from './i18n.js';
+import {renderMarkdown} from './ui.js';
 
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n;};
 const $=id=>document.getElementById(id);
@@ -54,7 +55,19 @@ export function installOrbit({api,go,context,openNote,notify}){
     }
     for(const turn of turns){
       const q=el('div',turn.question,'orbit-question'),reply=el('article','','orbit-answer');
-      reply.append(el('small','Orbit · '+display(turn.provider)),el('div',turn.answer,'orbit-response'));
+      const response=el('div','','orbit-response');
+      reply.append(el('small','Orbit · '+display(turn.provider)),response);
+      if(turn.provider==='search'&&turn.sources.length){
+        for(const [i,r] of turn.sources.slice(0,3).entries()){
+          const paragraph=r.excerpt.split(/\n\s*\n/).map(p=>p.trim()).find(p=>p&&!p.startsWith('#')&&!p.startsWith('[[')&&!p.startsWith('---'))||r.excerpt;
+          const preview=paragraph.replace(/\[\[([^\]]+)\]\]/g,(_,v)=>v.split('|').pop()).replace(/\[([^\]]+)\]\(https?:[^)]+\)/g,'$1');
+          const card=el('div','','orbit-evidence');card.append(btn('['+(i+1)+'] '+r.title,()=>source(r).catch(e=>notify(e.message)),'orbit-link'),el('p',preview.slice(0,230)+(preview.length>230?'…':'')));
+          response.append(card);
+        }
+      }else renderMarkdown(response,turn.answer,'',target=>{
+        const r=turn.sources.find(r=>r.path===target||r.title===target);
+        if(r)source(r).catch(e=>notify(e.message));else notify(pick('请从本次回答的来源中选择笔记。','Choose a note from the sources for this answer.'));
+      },{images:false});
       for(const [i,r] of (turn.sources||[]).entries()){
         const ref=btn('['+(i+1)+'] '+r.title,()=>source(r).catch(e=>notify(e.message)),'orbit-ref');ref.title=r.excerpt;reply.append(ref);
       }
