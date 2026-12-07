@@ -1,5 +1,5 @@
 """Role-scoped conversations, local evidence retrieval and optional model inference."""
-import hashlib
+from contextlib import closing
 import http.client
 import json
 import os
@@ -65,7 +65,7 @@ def retrieve(data, snapshot, query, focus, get_note):
     if not keys:
         return refs
     # Index changes only when a question is asked. No embeddings, cloud calls or periodic scans.
-    with INDEX_LOCK, sqlite3.connect(data/"chat-index.sqlite3", timeout=20) as db:
+    with INDEX_LOCK, closing(sqlite3.connect(data/"chat-index.sqlite3", timeout=20)) as db, db:
         db.execute("CREATE TABLE IF NOT EXISTS indexed(path TEXT PRIMARY KEY, stamp TEXT)")
         db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS passages USING fts5(path UNINDEXED,title,body UNINDEXED,tokens)")
         before=dict(db.execute("SELECT path,stamp FROM indexed"))
@@ -106,7 +106,7 @@ def init_db(data):
 
 
 def history(data, thread=None):
-    with init_db(data) as db:
+    with closing(init_db(data)) as db, db:
         if thread:
             return [json.loads(row[0]) for row in db.execute("SELECT payload FROM turns WHERE thread=? ORDER BY at",(thread,))]
         rows=db.execute("SELECT thread, min(at), max(at), count(*) FROM turns GROUP BY thread ORDER BY max(at) DESC")
@@ -154,7 +154,7 @@ def ask(data,payload,snapshot,get_note,role):
     if not CHAT_LOCK.acquire(blocking=False):
         raise sources.SourceError("请等待当前回复 · A response is already in progress.")
     try:
-        with init_db(data) as db:
+        with closing(init_db(data)) as db, db:
             known=db.execute("SELECT payload FROM turns WHERE id=?",(request,)).fetchone()
             if known:return json.loads(known[0])
         config=read_config(data)
@@ -176,7 +176,7 @@ def ask(data,payload,snapshot,get_note,role):
             answer=complete(config,messages)
             if not isinstance(answer,str) or not answer.strip():raise sources.SourceError("模型未返回正文 · Empty response.")
         turn={"id":request,"thread":thread,"question":question,"answer":answer,"sources":refs,"provider":config["provider"],"model":config["model"],"at":time.time()}
-        with init_db(data) as db:
+        with closing(init_db(data)) as db, db:
             db.execute("INSERT INTO turns VALUES(?,?,?,?)",(request,thread,turn["at"],json.dumps(turn,ensure_ascii=False)))
         return turn
     finally:

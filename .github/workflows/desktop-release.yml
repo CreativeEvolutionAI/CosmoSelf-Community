@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'studio/**'
+      - 'web/**'
+      - '*.py'
       - '.github/workflows/desktop-release.yml'
 permissions:
   contents: read
