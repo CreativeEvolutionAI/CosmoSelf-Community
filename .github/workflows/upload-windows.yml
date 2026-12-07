@@ -1,0 +1,45 @@
+name: Stage tested Windows installer
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Desktop installers run
+        required: true
+      tag:
+        description: Existing draft release tag
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.run_id }}
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Match tested commit to draft release
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          run=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID")
+          jq -e --arg repo "$GH_REPO" '.conclusion=="success" and .name=="Desktop installers" and .head_repository.full_name==$repo and .head_branch=="main"' <<<"$run"
+          release=$(gh release view "$RELEASE_TAG" --json isDraft,targetCommitish)
+          jq -e --arg sha "$(jq -r .head_sha <<<"$run")" '.isDraft and .targetCommitish==$sha' <<<"$release"
+      - uses: actions/download-artifact@v4
+        with:
+          name: CosmoSelf-Windows-Installer
+          path: artifact
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+      - name: Upload verified installer and compatibility ZIP
+        working-directory: artifact
+        run: |
+          set -euo pipefail
+          file CosmoSelf-Windows-x64-Setup.exe | grep -q 'PE32'
+          zip -0 -q CosmoSelf-Windows-x64.zip CosmoSelf-Windows-x64-Setup.exe
+          sha256sum CosmoSelf-Windows-x64-Setup.exe CosmoSelf-Windows-x64.zip
+          gh release upload "$RELEASE_TAG" CosmoSelf-Windows-x64-Setup.exe CosmoSelf-Windows-x64.zip --clobber
