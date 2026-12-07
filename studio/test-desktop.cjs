@@ -33,7 +33,14 @@ async function test(){
   await page.locator('#desktop-manager button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#desktop-switch')?.textContent.includes('Demo Explorer'));
   let s=await config(page);
-  assert(!s.demo);assert(fs.realpathSync(s.vault).startsWith(fs.realpathSync(home)+path.sep));
+  assert(!s.demo);
+  // Prove the backend reads the same directory selected by the desktop, even when
+  // Windows returns a short path, a junction or a different drive-letter case.
+  const testMarker='workspace-'+require('node:crypto').randomUUID()+'.txt';
+  const desktopVault=await page.evaluate(async()=>{const p=await window.cosmoDesktop.profiles();return p.list.find(r=>r.id===p.active).vault;});
+  fs.writeFileSync(path.join(desktopVault,testMarker),'role workspace',{flag:'wx'});
+  assert.equal(fs.readFileSync(path.join(s.vault,testMarker),'utf8'),'role workspace');
+  fs.unlinkSync(path.join(desktopVault,testMarker));
   const personalId=(await page.evaluate(()=>window.cosmoDesktop.profiles())).active;
   const contacts=await page.evaluate(()=>fetch('/api/contacts').then(r=>r.json()));
   assert(contacts.people.some(p=>p.name==='Demo Explorer'));assert(!contacts.people.some(p=>p.name==='Steve Jobs'));
@@ -59,7 +66,7 @@ async function test(){
   await page.locator('#desktop-manager select').last().selectOption('existing');
   await page.locator('#desktop-manager button[type=submit]').click();
   await page.waitForFunction(()=>document.querySelector('#desktop-switch')?.textContent.includes('Archive Reader'));
-  assert.equal(fs.realpathSync((await config(page)).vault),fs.realpathSync(existing));
+  assert.equal(fs.readFileSync(path.join((await config(page)).vault,'Existing.md'),'utf8'),'# An existing note\n');
   assert.equal(fs.readFileSync(path.join(existing,'Existing.md'),'utf8'),'# An existing note\n');
   console.log('PASS packaged UI: sample, role creation, person graph, new document, isolated switch, component UI, persistence, external vault.');
 }
