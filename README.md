@@ -2,12 +2,16 @@
 
 A local desktop workspace for notes, people, meetings and files. Follow a connection back to the original record, then ask a model running on your own computer to help you read it.
 
-**[Download for Mac · Apple Silicon](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-macOS-arm64.zip)　·　[Download for Windows · x64](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Windows-x64.zip)**
+**[Download for Mac · Apple Silicon](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Mac-Apple-Silicon.dmg)　·　[Download for Windows · x64](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Windows-x64-Setup.exe)**
 
 | Your computer | First launch |
 | --- | --- |
-| Mac · Apple Silicon, macOS 14+ | Extract the ZIP and install Python 3.11+. Open `macos/Start Demo.command` for the sample in your local browser. To use the bundled native app with your own notes, follow the [Mac setup guide](macos/README.md). |
-| Windows · Intel or AMD x64 | Extract the entire ZIP and double-click `Start CosmoSelf.cmd`. Python is included. The workspace opens in an Edge app window when Edge is available. Use `Open My Vault.cmd` for your own notes. |
+| Mac · Apple Silicon, macOS 14+ | Open the DMG, drag **CosmoSelf** to Applications and double-click it. Python is bundled. |
+| Windows · Intel or AMD x64 | Double-click **CosmoSelf-Windows-x64-Setup.exe**. Open CosmoSelf from Start or your desktop after installation. |
+
+The app opens the Steve Jobs archive on first launch. Choose **Roles & libraries**, enter your name and role, and create a personal library or select an existing Markdown / Obsidian folder. Use **New record** to write your first note. Your last workspace reopens the next time you launch.
+
+Local models and CLIs are optional. Open **Roles & libraries → Components & CLIs** to connect an existing executable, download missing components, inspect progress or retry. [Desktop guide](docs/desktop.md)
 
 [All 11 feature demos](showcase/en/README.md) · [Release notes](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest) · [简体中文](README.zh-CN.md)
 

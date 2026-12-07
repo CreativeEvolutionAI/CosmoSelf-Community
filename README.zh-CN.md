@@ -2,14 +2,18 @@
 
 一款在电脑上运行的个人知识管理 App。把笔记、人物、会议和文件放进同一个工作区，从一条线索点回原文，也可以让本地模型帮你阅读。
 
-**[下载 Mac 桌面版（Apple 芯片）](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-macOS-arm64.zip)　·　[下载 Windows 桌面版（x64，含 AMD）](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Windows-x64.zip)**
+**[下载 Mac 桌面版（Apple 芯片）](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Mac-Apple-Silicon.dmg)　·　[下载 Windows 桌面版（x64，含 AMD）](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Windows-x64-Setup.exe)**
 
-| 你的电脑 | 下载后怎么打开 |
+| 你的电脑 | 第一次打开 |
 | --- | --- |
-| Mac · Apple 芯片，macOS 14 或更高 | 解压，准备 Python 3.11+。首次体验可双击 `macos/中文分身演示.command`，在本机浏览器看乔布斯示例。使用自己的知识库时，按 [Mac 原生 App 安装说明](macos/README.md) 启动包内的「我为宇宙.app」。 |
-| Windows · Intel 或 AMD 64 位 | 完整解压，双击 `中文分身演示.cmd`。已内置 Python，优先在 Edge 独立窗口打开。体验后可双击 `Open My Vault.cmd` 选择自己的笔记目录。 |
+| Mac · Apple 芯片，macOS 14+ | 打开 DMG，把 **CosmoSelf** 拖进「应用程序」，双击打开。Python 随 App 提供。 |
+| Windows · Intel 或 AMD x64 | 双击 **CosmoSelf-Windows-x64-Setup.exe**。安装完成后从开始菜单或桌面打开 CosmoSelf。 |
 
-[完整更新介绍](docs/updates-1.13.zh-CN.md) · [11 段中文功能导览](showcase/zh-CN/README.md) · [English](README.md)
+第一次进入 App 会打开乔布斯公开档案。点左上角「角色与知识库」，输入自己的名字和角色介绍，新建知识库或选择已有 Markdown / Obsidian 文件夹。点「新建记录」写下第一篇笔记。下次打开会回到你上次使用的角色。
+
+本地模型和 CLI 都是可选组件。可在「角色与知识库 → 组件与 CLI」里连接现有工具、下载缺少的组件、查看传输进度并重试。详见[桌面版使用指南](docs/desktop.md)。
+
+[完整更新介绍](docs/desktop.md) · [11 段中文功能导览](showcase/zh-CN/README.md) · [English](README.md)
 
 ### 先逛逛乔布斯的公开档案
 
