@@ -15,32 +15,118 @@ CosmoSelf 把散落在笔记、会议和文件里的线索组织成可探索的�
 
 **首次打开**　在 Mac 上将 App 拖入「应用程序」；Windows 上双击安装程序。进入后选「浏览乔布斯示例」或「开始我的角色」，跟随五步高亮导览。日后点击侧栏「产品导览」可以重看。
 
-[![首次打开后的五步导览](showcase/zh-CN/00-start/walkthrough.gif)](showcase/zh-CN/README.md#tour-00-start)
+[首次打开后的五步导览 ↗](showcase/zh-CN/README.md#tour-00-start)
 
 ### 跟知识库对话
 
 在人物笔记旁打开「星伴」，问「苏珊·凯尔为 Macintosh 设计了什么？」。动图使用真实的本机 Qwen 模型，从回答切到完整会话，再打开来源。离线检索无需安装模型；要生成回答，可在「模型与 Agent 配置」选择 Ollama 或 LM Studio。
 
-[![本机 Qwen 对话与出处](showcase/zh-CN/10-local-ai/walkthrough.gif)](showcase/zh-CN/README.md#tour-10-local-ai)
+[本机 Qwen 对话与出处 ↗](showcase/zh-CN/README.md#tour-10-local-ai)
 
-### 点击截图探索各个页面
+<a id="demos-zh"></a>
 
-| 页面预览 | 你可以做什么 | 实际操作 |
-| --- | --- | --- |
-| [<img src="showcase/zh-CN/00-start/thumb.jpg" alt="首次使用" width="166">](showcase/zh-CN/README.md#tour-00-start) | **[首次使用](showcase/zh-CN/README.md#tour-00-start)**<br>浏览乔布斯示例，或从自己的角色开始。五步导览会照亮实际可以点击的按钮。 | [GIF ↗](showcase/zh-CN/00-start/walkthrough.gif) |
-| [<img src="showcase/zh-CN/12-roles/thumb.jpg" alt="角色与知识库" width="166">](showcase/zh-CN/README.md#tour-12-roles) | **[角色与知识库](showcase/zh-CN/README.md#tour-12-roles)**<br>在双语乔布斯示例之外，建立属于自己的角色和知识库。 | [GIF ↗](showcase/zh-CN/12-roles/walkthrough.gif) |
-| [<img src="showcase/zh-CN/01-records/thumb.jpg" alt="全部记录" width="166">](showcase/zh-CN/README.md#tour-01-records) | **[全部记录](showcase/zh-CN/README.md#tour-01-records)**<br>跨渠道搜索同一个主题，然后打开记录查看原文。 | [GIF ↗](showcase/zh-CN/01-records/walkthrough.gif) |
-| [<img src="showcase/zh-CN/02-library/thumb.jpg" alt="本地知识库" width="166">](showcase/zh-CN/README.md#tour-02-library) | **[本地知识库](showcase/zh-CN/README.md#tour-02-library)**<br>按文件夹浏览 Markdown 笔记，在同一页查看和编辑。 | [GIF ↗](showcase/zh-CN/02-library/walkthrough.gif) |
-| [<img src="showcase/zh-CN/03-knowledge/thumb.jpg" alt="我的宇宙" width="166">](showcase/zh-CN/README.md#tour-03-knowledge) | **[我的宇宙](showcase/zh-CN/README.md#tour-03-knowledge)**<br>沿着星群中的关联逐层展开，最后回到一篇笔记。 | [GIF ↗](showcase/zh-CN/03-knowledge/walkthrough.gif) |
-| [<img src="showcase/zh-CN/04-people/thumb.jpg" alt="人脉宇宙" width="166">](showcase/zh-CN/README.md#tour-04-people) | **[人脉宇宙](showcase/zh-CN/README.md#tour-04-people)**<br>从关系类型找到合作者，再查看人物和合作记录。 | [GIF ↗](showcase/zh-CN/04-people/walkthrough.gif) |
-| [<img src="showcase/zh-CN/05-meetings/thumb.jpg" alt="会议对应" width="166">](showcase/zh-CN/README.md#tour-05-meetings) | **[会议对应](showcase/zh-CN/README.md#tour-05-meetings)**<br>从一次会议切换到逐字稿和待办，选择要导出的内容与格式。 | [GIF ↗](showcase/zh-CN/05-meetings/walkthrough.gif) |
-| [<img src="showcase/zh-CN/06-files/thumb.jpg" alt="产出物" width="166">](showcase/zh-CN/README.md#tour-06-files) | **[产出物](showcase/zh-CN/README.md#tour-06-files)**<br>按格式找到产出物，查看原文件的位置。 | [GIF ↗](showcase/zh-CN/06-files/walkthrough.gif) |
-| [<img src="showcase/zh-CN/07-favorites/thumb.jpg" alt="已收藏" width="166">](showcase/zh-CN/README.md#tour-07-favorites) | **[已收藏](showcase/zh-CN/README.md#tour-07-favorites)**<br>把需要反复查阅的笔记留在一个列表里。 | [GIF ↗](showcase/zh-CN/07-favorites/walkthrough.gif) |
-| [<img src="showcase/zh-CN/08-channels/thumb.jpg" alt="渠道与同步" width="166">](showcase/zh-CN/README.md#tour-08-channels) | **[渠道与同步](showcase/zh-CN/README.md#tour-08-channels)**<br>查看渠道状态、可用导入方式和每条同步记录的结果。 | [GIF ↗](showcase/zh-CN/08-channels/walkthrough.gif) |
-| [<img src="showcase/zh-CN/09-trash/thumb.jpg" alt="回收站与恢复" width="166">](showcase/zh-CN/README.md#tour-09-trash) | **[回收站与恢复](showcase/zh-CN/README.md#tour-09-trash)**<br>把移除的条目从回收站恢复到记录列表。 | [GIF ↗](showcase/zh-CN/09-trash/walkthrough.gif) |
-| [<img src="showcase/zh-CN/10-local-ai/thumb.jpg" alt="知识库对话与星伴" width="166">](showcase/zh-CN/README.md#tour-10-local-ai) | **[知识库对话与星伴](showcase/zh-CN/README.md#tour-10-local-ai)**<br>围绕一篇笔记询问本机模型，在完整对话中接着聊，再点引用回到原文。 | [GIF ↗](showcase/zh-CN/10-local-ai/walkthrough.gif) |
-| [<img src="showcase/zh-CN/11-runtimes/thumb.jpg" alt="模型与 Agent 配置" width="166">](showcase/zh-CN/README.md#tour-11-runtimes) | **[模型与 Agent 配置](showcase/zh-CN/README.md#tour-11-runtimes)**<br>选择离线检索、本地推理或云端模型，将其他 Agent 接入当前角色。 | [GIF ↗](showcase/zh-CN/11-runtimes/walkthrough.gif) |
-| [<img src="showcase/zh-CN/13-components/thumb.jpg" alt="组件与 CLI" width="166">](showcase/zh-CN/README.md#tour-13-components) | **[组件与 CLI](showcase/zh-CN/README.md#tour-13-components)**<br>查看已连接的工具，在 App 内链接已有程序或下载所需组件。 | [GIF ↗](showcase/zh-CN/13-components/walkthrough.gif) |
+### 点击动图查看完整演示
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/00-start/walkthrough.gif"><img src="showcase/zh-CN/00-start/walkthrough.gif" width="100%" alt="首次使用"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-00-start">首次使用</a></strong><br>
+浏览乔布斯示例，或从自己的角色开始。五步导览会照亮实际可以点击的按钮。<br>
+<a href="showcase/zh-CN/00-start/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/00-start/preview.png">高清截图</a>
+</td>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/12-roles/walkthrough.gif"><img src="showcase/zh-CN/12-roles/walkthrough.gif" width="100%" alt="角色与知识库"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-12-roles">角色与知识库</a></strong><br>
+在双语乔布斯示例之外，建立属于自己的角色和知识库。<br>
+<a href="showcase/zh-CN/12-roles/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/12-roles/preview.png">高清截图</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/01-records/walkthrough.gif"><img src="showcase/zh-CN/01-records/walkthrough.gif" width="100%" alt="全部记录"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-01-records">全部记录</a></strong><br>
+跨渠道搜索同一个主题，然后打开记录查看原文。<br>
+<a href="showcase/zh-CN/01-records/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/01-records/preview.png">高清截图</a>
+</td>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/02-library/walkthrough.gif"><img src="showcase/zh-CN/02-library/walkthrough.gif" width="100%" alt="本地知识库"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-02-library">本地知识库</a></strong><br>
+按文件夹浏览 Markdown 笔记，在同一页查看和编辑。<br>
+<a href="showcase/zh-CN/02-library/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/02-library/preview.png">高清截图</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/03-knowledge/walkthrough.gif"><img src="showcase/zh-CN/03-knowledge/walkthrough.gif" width="100%" alt="我的宇宙"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-03-knowledge">我的宇宙</a></strong><br>
+沿着星群中的关联逐层展开，最后回到一篇笔记。<br>
+<a href="showcase/zh-CN/03-knowledge/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/03-knowledge/preview.png">高清截图</a>
+</td>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/04-people/walkthrough.gif"><img src="showcase/zh-CN/04-people/walkthrough.gif" width="100%" alt="人脉宇宙"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-04-people">人脉宇宙</a></strong><br>
+从关系类型找到合作者，再查看人物和合作记录。<br>
+<a href="showcase/zh-CN/04-people/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/04-people/preview.png">高清截图</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/05-meetings/walkthrough.gif"><img src="showcase/zh-CN/05-meetings/walkthrough.gif" width="100%" alt="会议对应"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-05-meetings">会议对应</a></strong><br>
+从一次会议切换到逐字稿和待办，选择要导出的内容与格式。<br>
+<a href="showcase/zh-CN/05-meetings/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/05-meetings/preview.png">高清截图</a>
+</td>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/06-files/walkthrough.gif"><img src="showcase/zh-CN/06-files/walkthrough.gif" width="100%" alt="产出物"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-06-files">产出物</a></strong><br>
+按格式找到产出物，查看原文件的位置。<br>
+<a href="showcase/zh-CN/06-files/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/06-files/preview.png">高清截图</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/07-favorites/walkthrough.gif"><img src="showcase/zh-CN/07-favorites/walkthrough.gif" width="100%" alt="已收藏"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-07-favorites">已收藏</a></strong><br>
+把需要反复查阅的笔记留在一个列表里。<br>
+<a href="showcase/zh-CN/07-favorites/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/07-favorites/preview.png">高清截图</a>
+</td>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/08-channels/walkthrough.gif"><img src="showcase/zh-CN/08-channels/walkthrough.gif" width="100%" alt="渠道与同步"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-08-channels">渠道与同步</a></strong><br>
+查看渠道状态、可用导入方式和每条同步记录的结果。<br>
+<a href="showcase/zh-CN/08-channels/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/08-channels/preview.png">高清截图</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/09-trash/walkthrough.gif"><img src="showcase/zh-CN/09-trash/walkthrough.gif" width="100%" alt="回收站与恢复"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-09-trash">回收站与恢复</a></strong><br>
+把移除的条目从回收站恢复到记录列表。<br>
+<a href="showcase/zh-CN/09-trash/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/09-trash/preview.png">高清截图</a>
+</td>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/10-local-ai/walkthrough.gif"><img src="showcase/zh-CN/10-local-ai/walkthrough.gif" width="100%" alt="知识库对话与星伴"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-10-local-ai">知识库对话与星伴</a></strong><br>
+围绕一篇笔记询问本机模型，在完整对话中接着聊，再点引用回到原文。<br>
+<a href="showcase/zh-CN/10-local-ai/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/10-local-ai/preview.png">高清截图</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/11-runtimes/walkthrough.gif"><img src="showcase/zh-CN/11-runtimes/walkthrough.gif" width="100%" alt="模型与 Agent 配置"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-11-runtimes">模型与 Agent 配置</a></strong><br>
+选择离线检索、本地推理或云端模型，将其他 Agent 接入当前角色。<br>
+<a href="showcase/zh-CN/11-runtimes/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/11-runtimes/preview.png">高清截图</a>
+</td>
+<td width="50%" valign="top">
+<a href="showcase/zh-CN/13-components/walkthrough.gif"><img src="showcase/zh-CN/13-components/walkthrough.gif" width="100%" alt="组件与 CLI"></a><br>
+<strong><a href="showcase/zh-CN/README.md#tour-13-components">组件与 CLI</a></strong><br>
+查看已连接的工具，在 App 内链接已有程序或下载所需组件。<br>
+<a href="showcase/zh-CN/13-components/walkthrough.gif">放大动图</a> · <a href="showcase/zh-CN/13-components/preview.png">高清截图</a>
+</td>
+</tr>
+</table>
 
 Mac 版适用于 macOS 14 及以上的 Apple 芯片电脑；Windows 版适用于 Intel / AMD x64。均包含 Python。社区安装包可能触发系统提示，Mac 版尚未公证，Windows 版尚未签署发行商证书。
 
