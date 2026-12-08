@@ -1,38 +1,49 @@
-# CosmoSelf · 我为宇宙
+# CosmoSelf｜我为宇宙
 
-一款在电脑上运行的个人知识管理 App。把笔记、人物、会议和文件放进同一个工作区，从一条线索点回原文，也可以让本地模型帮你阅读。
+**把笔记和人脉连成一张本地知识星图，向 AI 提问，沿着回答回到原文。**
 
-**[下载 Mac 桌面版（Apple 芯片）](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Mac-Apple-Silicon.dmg)　·　[下载 Windows 桌面版（x64，含 AMD）](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Windows-x64-Setup.exe)**
+[English](README.md#english)
 
-| 你的电脑 | 第一次打开 |
-| --- | --- |
-| Mac · Apple 芯片，macOS 14+ | 打开 DMG，把 **CosmoSelf** 拖进「应用程序」，双击打开。Python 随 App 提供。 |
-| Windows · Intel 或 AMD x64 | 双击 **CosmoSelf-Windows-x64-Setup.exe**。安装完成后从开始菜单或桌面打开 CosmoSelf。 |
+![个人知识星系 · AI 生成概念配图](showcase/art/personal-universe.jpg)
 
-第一次进入 App 会打开乔布斯公开档案。点左上角「角色与知识库」，输入自己的名字和角色介绍，新建知识库或选择已有 Markdown / Obsidian 文件夹。点「新建记录」写下第一篇笔记。下次打开会回到你上次使用的角色。
+<a id="chinese"></a>
+## 中文 · 从一条笔记开始
 
-本地模型和 CLI 都是可选组件。可在「角色与知识库 → 组件与 CLI」里连接现有工具、下载缺少的组件、查看传输进度并重试。详见[桌面版使用指南](docs/desktop.md)。
+CosmoSelf 把散落在笔记、会议和文件里的线索组织成可探索的个人知识库。你可以从一位合作者或一段对话走回原文，也可以请本机模型结合这些材料回答。
 
-[完整更新介绍](docs/desktop.md) · [11 段中文功能导览](showcase/zh-CN/README.md) · [English](README.md)
+[**下载 Mac 安装包 · Apple Silicon**](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Mac-Apple-Silicon.dmg)　 ·　 [**下载 Windows 安装包 · x64**](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest/download/CosmoSelf-Windows-x64-Setup.exe)
 
-### 与角色的知识库对话
+**首次打开**　在 Mac 上将 App 拖入「应用程序」；Windows 上双击安装程序。进入后选「浏览乔布斯示例」或「开始我的角色」，跟随五步高亮导览。日后点击侧栏「产品导览」可以重看。
 
-打开 **知识库对话** 新建或继续一段对话。星伴 Orbit 会找出当前角色的笔记、人物或事件卡，把原文入口放在回答下方。想留在当前笔记或星图里，可以点右下角的 **星伴**，在侧边栏围绕这页追问，再展开为完整对话。
+[![首次打开后的五步导览](showcase/zh-CN/00-start/walkthrough.gif)](showcase/zh-CN/README.md#tour-00-start)
 
-**模型与 Agent 配置** 支持离线原文检索、Ollama、LM Studio，以及自带密钥的 DeepSeek / OpenAI 云端模型。每次发送到云端前都需确认。本页还可复制角色专属的 CLI 命令或只读 MCP 配置。首次打开，可在动画引导中选择体验乔布斯示例，或直接开始自己的角色。
+### 跟知识库对话
 
-### 先逛逛乔布斯的公开档案
+在人物笔记旁打开「星伴」，问「苏珊·凯尔为 Macintosh 设计了什么？」。动图使用真实的本机 Qwen 模型，从回答切到完整会话，再打开来源。离线检索无需安装模型；要生成回答，可在「模型与 Agent 配置」选择 Ollama 或 LM Studio。
 
-一堂书法课怎样进入了 Macintosh 的故事？乔布斯在斯坦福回忆了旁听书法的经历，计算机历史博物馆则记录了设计图标和字体的苏珊·凯尔。在这里，可以从个人回忆走向团队署名，再回到产品本身。
+[![本机 Qwen 对话与出处](showcase/zh-CN/10-local-ai/walkthrough.gif)](showcase/zh-CN/README.md#tour-10-local-ai)
 
-[![我的宇宙：乔布斯的公开资料星图](showcase/zh-CN/03-knowledge/preview.png)](showcase/zh-CN/03-knowledge/walkthrough.gif)
+### 点击截图探索各个页面
 
-**从三处进入。**「本地知识库 → 时间线」收录 1955–2011 年间的 26 个生平和产品条目。「人脉宇宙」可查看沃兹尼亚克、凯尔、艾夫、卡特穆尔和库克等人的公开角色与职业关系。「研究练习」则用标明“模拟”的课堂记录，练习区分亲历者的回忆、史料和自己的解释。
+| 页面预览 | 你可以做什么 | 实际操作 |
+| --- | --- | --- |
+| [<img src="showcase/zh-CN/00-start/thumb.jpg" alt="首次使用" width="166">](showcase/zh-CN/README.md#tour-00-start) | **[首次使用](showcase/zh-CN/README.md#tour-00-start)**<br>浏览乔布斯示例，或从自己的角色开始。五步导览会照亮实际可以点击的按钮。 | [GIF ↗](showcase/zh-CN/00-start/walkthrough.gif) |
+| [<img src="showcase/zh-CN/12-roles/thumb.jpg" alt="角色与知识库" width="166">](showcase/zh-CN/README.md#tour-12-roles) | **[角色与知识库](showcase/zh-CN/README.md#tour-12-roles)**<br>在双语乔布斯示例之外，建立属于自己的角色和知识库。 | [GIF ↗](showcase/zh-CN/12-roles/walkthrough.gif) |
+| [<img src="showcase/zh-CN/01-records/thumb.jpg" alt="全部记录" width="166">](showcase/zh-CN/README.md#tour-01-records) | **[全部记录](showcase/zh-CN/README.md#tour-01-records)**<br>跨渠道搜索同一个主题，然后打开记录查看原文。 | [GIF ↗](showcase/zh-CN/01-records/walkthrough.gif) |
+| [<img src="showcase/zh-CN/02-library/thumb.jpg" alt="本地知识库" width="166">](showcase/zh-CN/README.md#tour-02-library) | **[本地知识库](showcase/zh-CN/README.md#tour-02-library)**<br>按文件夹浏览 Markdown 笔记，在同一页查看和编辑。 | [GIF ↗](showcase/zh-CN/02-library/walkthrough.gif) |
+| [<img src="showcase/zh-CN/03-knowledge/thumb.jpg" alt="我的宇宙" width="166">](showcase/zh-CN/README.md#tour-03-knowledge) | **[我的宇宙](showcase/zh-CN/README.md#tour-03-knowledge)**<br>沿着星群中的关联逐层展开，最后回到一篇笔记。 | [GIF ↗](showcase/zh-CN/03-knowledge/walkthrough.gif) |
+| [<img src="showcase/zh-CN/04-people/thumb.jpg" alt="人脉宇宙" width="166">](showcase/zh-CN/README.md#tour-04-people) | **[人脉宇宙](showcase/zh-CN/README.md#tour-04-people)**<br>从关系类型找到合作者，再查看人物和合作记录。 | [GIF ↗](showcase/zh-CN/04-people/walkthrough.gif) |
+| [<img src="showcase/zh-CN/05-meetings/thumb.jpg" alt="会议对应" width="166">](showcase/zh-CN/README.md#tour-05-meetings) | **[会议对应](showcase/zh-CN/README.md#tour-05-meetings)**<br>从一次会议切换到逐字稿和待办，选择要导出的内容与格式。 | [GIF ↗](showcase/zh-CN/05-meetings/walkthrough.gif) |
+| [<img src="showcase/zh-CN/06-files/thumb.jpg" alt="产出物" width="166">](showcase/zh-CN/README.md#tour-06-files) | **[产出物](showcase/zh-CN/README.md#tour-06-files)**<br>按格式找到产出物，查看原文件的位置。 | [GIF ↗](showcase/zh-CN/06-files/walkthrough.gif) |
+| [<img src="showcase/zh-CN/07-favorites/thumb.jpg" alt="已收藏" width="166">](showcase/zh-CN/README.md#tour-07-favorites) | **[已收藏](showcase/zh-CN/README.md#tour-07-favorites)**<br>把需要反复查阅的笔记留在一个列表里。 | [GIF ↗](showcase/zh-CN/07-favorites/walkthrough.gif) |
+| [<img src="showcase/zh-CN/08-channels/thumb.jpg" alt="渠道与同步" width="166">](showcase/zh-CN/README.md#tour-08-channels) | **[渠道与同步](showcase/zh-CN/README.md#tour-08-channels)**<br>查看渠道状态、可用导入方式和每条同步记录的结果。 | [GIF ↗](showcase/zh-CN/08-channels/walkthrough.gif) |
+| [<img src="showcase/zh-CN/09-trash/thumb.jpg" alt="回收站与恢复" width="166">](showcase/zh-CN/README.md#tour-09-trash) | **[回收站与恢复](showcase/zh-CN/README.md#tour-09-trash)**<br>把移除的条目从回收站恢复到记录列表。 | [GIF ↗](showcase/zh-CN/09-trash/walkthrough.gif) |
+| [<img src="showcase/zh-CN/10-local-ai/thumb.jpg" alt="知识库对话与星伴" width="166">](showcase/zh-CN/README.md#tour-10-local-ai) | **[知识库对话与星伴](showcase/zh-CN/README.md#tour-10-local-ai)**<br>围绕一篇笔记询问本机模型，在完整对话中接着聊，再点引用回到原文。 | [GIF ↗](showcase/zh-CN/10-local-ai/walkthrough.gif) |
+| [<img src="showcase/zh-CN/11-runtimes/thumb.jpg" alt="模型与 Agent 配置" width="166">](showcase/zh-CN/README.md#tour-11-runtimes) | **[模型与 Agent 配置](showcase/zh-CN/README.md#tour-11-runtimes)**<br>选择离线检索、本地推理或云端模型，将其他 Agent 接入当前角色。 | [GIF ↗](showcase/zh-CN/11-runtimes/walkthrough.gif) |
+| [<img src="showcase/zh-CN/13-components/thumb.jpg" alt="组件与 CLI" width="166">](showcase/zh-CN/README.md#tour-13-components) | **[组件与 CLI](showcase/zh-CN/README.md#tour-13-components)**<br>查看已连接的工具，在 App 内链接已有程序或下载所需组件。 | [GIF ↗](showcase/zh-CN/13-components/walkthrough.gif) |
 
-![进入 Macintosh 团队，查看设计师和来源笔记](showcase/zh-CN/04-people/walkthrough.gif)
+Mac 版适用于 macOS 14 及以上的 Apple 芯片电脑；Windows 版适用于 Intel / AMD x64。均包含 Python。社区安装包可能触发系统提示，Mac 版尚未公证，Windows 版尚未签署发行商证书。
 
-**连接本机模型。** 在「渠道与同步 → 本地模型与 Agent 渠道」，可检测 Ollama 或 LM Studio、选择模型，再打开一篇笔记提问。DeepSeek Harness 入口可生成使用本机推理服务和只读知识库工具的启动命令。[模型连接说明](docs/local-models.md)
+[桌面使用指南](docs/desktop.md) · [本地模型连接](docs/local-models.md) · [示例史料](docs/sources.md) · [更新记录](https://github.com/CreativeEvolutionAI/CosmoSelf-Community/releases/latest)
 
-![打开本地模型和 DeepSeek Harness 配置](showcase/zh-CN/11-runtimes/walkthrough.gif)
-
-公开版分别保存中英文示例，默认关闭真实账户同步。[史料索引](docs/sources.md)
+[许可证](LICENSE)

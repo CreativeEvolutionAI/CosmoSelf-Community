@@ -1,91 +1,159 @@
-# Steve Jobs archive · Feature guide
+# Feature walkthroughs · Steve Jobs archive
 
-Watch the running app with sourced public history and a clearly labeled fictional classroom exercise.
+[Back to homepage](../../README.md) · [中文实录](../zh-CN/README.md)
 
-## 01 · All records
+The sample notes draw on public historical sources. Seminars, research prompts and practice drafts are illustrative.
 
-Search for Meet Steve Jobs and open the reader’s introduction to the type-design question.
+<a id="tour-00-start"></a>
+## First launch
 
-[GIF · 10 s](01-records/walkthrough.gif) · [PNG](01-records/preview.png)
+Choose the Jobs example or a clean role. The tour points to five controls you can actually click.
 
-[![All records](01-records/preview.png)](01-records/walkthrough.gif)
+Follow the illuminated control, go back a step, or leave with Esc. Replay it from Product tour in the sidebar.
 
-## 02 · Local Library
+[![First launch](00-start/walkthrough.gif)](00-start/walkthrough.gif)
 
-Open Design notebook, select Calligraphy and screen type, and inspect its original links in Markdown.
+[Open GIF](00-start/walkthrough.gif) · [Still image](00-start/preview.png)
 
-[GIF · 11 s](02-library/walkthrough.gif) · [PNG](02-library/preview.png)
+<a id="tour-12-roles"></a>
+## Roles & libraries
 
-[![Local Library](02-library/preview.png)](02-library/walkthrough.gif)
+Start a personal workspace alongside the bilingual Jobs archive.
 
-## 03 · My Universe
+Create a design researcher, open the new library and write its first note. You can also choose an existing Markdown or Obsidian folder.
 
-Enter the Design notebook cluster, zoom in and open the note behind the calligraphy node.
+[![Roles & libraries](12-roles/walkthrough.gif)](12-roles/walkthrough.gif)
 
-[GIF · 13 s](03-knowledge/walkthrough.gif) · [PNG](03-knowledge/preview.png)
+[Open GIF](12-roles/walkthrough.gif) · [Still image](12-roles/preview.png)
 
-[![My Universe](03-knowledge/preview.png)](03-knowledge/walkthrough.gif)
+<a id="tour-01-records"></a>
+## All records
 
-## 04 · People Universe
+Find an item across channels, then read its original entry.
 
-Explore Team & colleagues, select Susan Kare and open her source card for the original Macintosh project.
+Scroll through the example archive, search for “Meet Steve Jobs” and open the reader’s introduction.
 
-[GIF · 14 s](04-people/walkthrough.gif) · [PNG](04-people/preview.png)
+[![All records](01-records/walkthrough.gif)](01-records/walkthrough.gif)
 
-[![People Universe](04-people/preview.png)](04-people/walkthrough.gif)
+[Open GIF](01-records/walkthrough.gif) · [Still image](01-records/preview.png)
 
-## 05 · Meeting matches
+<a id="tour-02-library"></a>
+## Local Library
 
-Inspect the simulated type-design seminar, read the fictional dialogue and review the export options.
+Browse a Markdown folder, read a note and switch into its editor.
 
-[GIF · 14 s](05-meetings/walkthrough.gif) · [PNG](05-meetings/preview.png)
+Open Design notebook → Calligraphy and screen type. Inspect the links, enter edit mode, then cancel.
 
-[![Meeting matches](05-meetings/preview.png)](05-meetings/walkthrough.gif)
+[![Local Library](02-library/walkthrough.gif)](02-library/walkthrough.gif)
 
-## 06 · Files
+[Open GIF](02-library/walkthrough.gif) · [Still image](02-library/preview.png)
 
-Filter the index to PDFs and locate the original Macintosh evidence card.
+<a id="tour-03-knowledge"></a>
+## My Universe
 
-[GIF · 12 s](06-files/walkthrough.gif) · [PNG](06-files/preview.png)
+Follow a cluster of connected ideas down to an individual source note.
 
-[![Files](06-files/preview.png)](06-files/walkthrough.gif)
+Enter the design cluster, zoom in, select the calligraphy node and open its note.
 
-## 07 · Favorites
+[![My Universe](03-knowledge/walkthrough.gif)](03-knowledge/walkthrough.gif)
 
-Star the calligraphy note, then retrieve it from Favorites.
+[Open GIF](03-knowledge/walkthrough.gif) · [Still image](03-knowledge/preview.png)
 
-[GIF · 9 s](07-favorites/walkthrough.gif) · [PNG](07-favorites/preview.png)
+<a id="tour-04-people"></a>
+## People Universe
 
-[![Favorites](07-favorites/preview.png)](07-favorites/walkthrough.gif)
+See who worked together and inspect the record behind a relationship.
 
-## 08 · Channels & sync
+Enter Team & colleagues, select Susan Kare and open the card describing her Macintosh work.
 
-Inspect a connector and check item-level write receipts for two imported study records.
+[![People Universe](04-people/walkthrough.gif)](04-people/walkthrough.gif)
 
-[GIF · 13 s](08-channels/walkthrough.gif) · [PNG](08-channels/preview.png)
+[Open GIF](04-people/walkthrough.gif) · [Still image](04-people/preview.png)
 
-[![Channels & sync](08-channels/preview.png)](08-channels/walkthrough.gif)
+<a id="tour-05-meetings"></a>
+## Meeting matches
 
-## 09 · Trash
+Read a matched meeting, switch between its transcript and actions, and select an export format.
 
-Remove the practice museum label, restore it and reopen it.
+The recording uses a fictional teaching seminar. Follow a matched entry to its transcript and open the export dialog.
 
-[GIF · 10 s](09-trash/walkthrough.gif) · [PNG](09-trash/preview.png)
+[![Meeting matches](05-meetings/walkthrough.gif)](05-meetings/walkthrough.gif)
 
-[![Trash](09-trash/preview.png)](09-trash/walkthrough.gif)
+[Open GIF](05-meetings/walkthrough.gif) · [Still image](05-meetings/preview.png)
 
-## 10 · Ask a local model
+<a id="tour-06-files"></a>
+## Files
 
-Read the Jobs research brief and ask a local model to identify the designer credited for the Mac icons and fonts.
+Find a deliverable by format and locate the original file.
 
-[GIF · 11 s](10-local-ai/walkthrough.gif) · [PNG](10-local-ai/preview.png)
+Filter to PDF, inspect a result and review the folders used by the file index.
 
-[![Ask a local model](10-local-ai/preview.png)](10-local-ai/walkthrough.gif)
+[![Files](06-files/walkthrough.gif)](06-files/walkthrough.gif)
 
-## 11 · Local models & agent channels
+[Open GIF](06-files/walkthrough.gif) · [Still image](06-files/preview.png)
 
-Visit the LM Studio and Ollama panels, then select a local model for Harness and generate its MCP launch command.
+<a id="tour-07-favorites"></a>
+## Favorites
 
-[GIF · 13 s](11-runtimes/walkthrough.gif) · [PNG](11-runtimes/preview.png)
+Keep a short list of notes you expect to revisit.
 
-[![Local models & agent channels](11-runtimes/preview.png)](11-runtimes/walkthrough.gif)
+Favorite the calligraphy note, open Favorites and find the same entry there.
+
+[![Favorites](07-favorites/walkthrough.gif)](07-favorites/walkthrough.gif)
+
+[Open GIF](07-favorites/walkthrough.gif) · [Still image](07-favorites/preview.png)
+
+<a id="tour-08-channels"></a>
+## Channels & sync
+
+Inspect channel status, available import routes and item-level transfer receipts.
+
+Browse message and AI connectors, inspect Claude’s import route and review sample receipts. Live account sync is disabled in the demo.
+
+[![Channels & sync](08-channels/walkthrough.gif)](08-channels/walkthrough.gif)
+
+[Open GIF](08-channels/walkthrough.gif) · [Still image](08-channels/preview.png)
+
+<a id="tour-09-trash"></a>
+## Trash & restore
+
+Recover an item that was removed from the library.
+
+Move the practice museum-label draft to Trash, restore it and search for it again.
+
+[![Trash & restore](09-trash/walkthrough.gif)](09-trash/walkthrough.gif)
+
+[Open GIF](09-trash/walkthrough.gif) · [Still image](09-trash/preview.png)
+
+<a id="tour-10-local-ai"></a>
+## Knowledge chat & Orbit
+
+Ask a local model about a note, continue in full chat and open a cited source.
+
+Watch Qwen 2.5 1.5B answer a question about Susan Kare using the sample archive. The sidebar and full page share a thread; generation wait time is shortened in the GIF. Read the linked passage to check the answer.
+
+[![Knowledge chat & Orbit](10-local-ai/walkthrough.gif)](10-local-ai/walkthrough.gif)
+
+[Open GIF](10-local-ai/walkthrough.gif) · [Still image](10-local-ai/preview.png)
+
+<a id="tour-11-runtimes"></a>
+## Models & agents
+
+Choose offline search, local inference or an optional cloud model. Connect another agent to this role.
+
+Select a detected model, inspect the CLI and MCP connection details, then open the DeepSeek Harness channel. External cloud requests require your key and confirmation for each send.
+
+[![Models & agents](11-runtimes/walkthrough.gif)](11-runtimes/walkthrough.gif)
+
+[Open GIF](11-runtimes/walkthrough.gif) · [Still image](11-runtimes/preview.png)
+
+<a id="tour-13-components"></a>
+## Components & CLIs
+
+See which optional tools are installed and which can be linked or downloaded.
+
+Inspect the component list and find Ollama and LM Studio. Opening a vendor installer or authorizing an account is a separate user action.
+
+[![Components & CLIs](13-components/walkthrough.gif)](13-components/walkthrough.gif)
+
+[Open GIF](13-components/walkthrough.gif) · [Still image](13-components/preview.png)

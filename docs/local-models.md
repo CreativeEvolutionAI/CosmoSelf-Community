@@ -1,15 +1,23 @@
-# Local processing · 本地推理
+# Local models and agents · 本地模型与 Agent
 
-Start in **Channels & sync → Local models & agent channels**. Use either runtime for single-note Q&A. A second step connects the same workspace to DeepSeek Harness for multi-note research.
+## Ask the active library
 
-| Provider | Prepare | Verify |
-| --- | --- | --- |
-| Ollama | Install Ollama and run `ollama pull qwen2.5:1.5b`. Start its server if needed with `ollama serve`. | Detect the model on port 11434. Select it, open **The Jobs research assistant** and ask who designed the Mac icons and fonts. |
-| LM Studio | Download an instruction model in LM Studio. Load it, open Developer and start the local server. | The default base is `http://127.0.0.1:1234/v1`. Select the entry marked **Local API**. A custom loopback port can be supplied with `COSMOSELF_MODEL_PORT` before starting CosmoSelf. For an authenticated server, set `COSMOSELF_MODEL_TOKEN` locally. |
-| DeepSeek Harness | Install the official `dsh` CLI and make it available to the terminal. Start your local model service. | Under **DeepSeek Harness** select the local model, generate the command and run it in a terminal (PowerShell on Windows). Ask the assistant to search for Macintosh, read one note and return its source. Inspect the tool calls and the returned note path. |
+1. In **Roles & libraries → Components & CLIs**, connect Ollama or LM Studio. If needed, download the vendor installer, open it and start the service. For Ollama, install a model such as Qwen 2.5 1.5B. In LM Studio, load a model and enable its local server.
+2. Open **Models & agents**, choose **Local model**, select a detected model and save. Ollama uses loopback port 11434; LM Studio defaults to port 1234. The component panel can change the LM Studio port.
+3. Open **Knowledge chat** or select a note and open **Orbit**. Ask about a person, decision or document. Click a reference beneath the answer to inspect the passage yourself. Use the sidebar’s **Full conversation** button to continue in the same thread.
+4. **Offline passage search** works without weights. For optional DeepSeek or OpenAI cloud inference, supply your own key and model ID. Review and confirm each request before sending excerpts off the computer.
 
-The note reader sends at most 6,000 characters of the selected note to the chosen loopback service. The Harness patch configures a local model and read-only MCP tools. Install packages and weights before working offline. Review any additional tools already enabled in your Harness profile.
+Choose **MCP JSON** or **CLI** in **Models & agents** to give another app read-only access to the current role. For DeepSeek Harness, open **Channels & sync → Local models & agent channels** and select a local model. The desktop app can launch an installed Harness using the generated configuration. Other tools separately enabled in Harness retain their own permissions.
 
-中文使用顺序：先在 Ollama 或 LM Studio 加载模型，再在「渠道与同步」检测服务。单篇问答从笔记阅读器进入；跨笔记检索从 DeepSeek Harness 入口生成命令。示例问题：“请找到 Macintosh 的来源笔记，区分乔布斯的回忆与苏珊·凯尔的设计贡献。”验证时查看工具实际读取的笔记与出处。
+[Watch local Q&A](../showcase/en/README.md#tour-10-local-ai) · [See the model and MCP settings](../showcase/en/README.md#tour-11-runtimes)
 
-[Ollama](https://docs.ollama.com/quickstart) · [LM Studio](https://lmstudio.ai/docs/developer/openai-compat) · [DeepSeek Harness MCP](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/mcp/mcp-client)
+## 使用本地模型与知识库对话
+
+1. 在「角色与知识库 → 组件与 CLI」连接 Ollama 或 LM Studio。需要时可下载厂商安装程序，打开后启动服务。Ollama 可下载 Qwen 2.5 1.5B；LM Studio 需要加载模型并打开本地服务器。
+2. 在「模型与 Agent 配置」选择本地模型，选中已检测到的模型并保存。Ollama 使用本机 11434 端口，LM Studio 默认使用 1234，可在组件页调整。
+3. 打开「知识库对话」，或在笔记旁打开「星伴」。点回答下方的引用核对原文，再从「完整对话」继续追问。
+4. 刚安装时即可离线检索原文。若选用 DeepSeek 或 OpenAI 云端模型，需要自己的密钥和模型 ID，每次发送前均会确认。
+
+在模型页选择「MCP JSON」或「CLI」可连接其他工具，只读查询当前角色的资料。在「渠道与同步 → 本地模型与 Agent 渠道」可为 DeepSeek Harness 选择模型并从桌面端启动。Harness 自行启用的其他工具按各自权限运行。
+
+[本机问答实录](../showcase/zh-CN/README.md#tour-10-local-ai) · [模型与 MCP 配置实录](../showcase/zh-CN/README.md#tour-11-runtimes)
