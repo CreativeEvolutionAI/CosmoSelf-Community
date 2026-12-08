@@ -1,5 +1,5 @@
 import {installOrbit} from './orbit.js';
-import {installDesktop} from './desktop-ui.js';
+import {installDesktop,installWalkthrough} from './desktop-ui.js';
 import {installModelChannels} from './model-channels.js';
 import {installGuide} from './setup.js';
 import {language,setLanguage,locale,t,pick,format,shortTime,longTime,translate} from './i18n.js';
@@ -1384,4 +1384,5 @@ async function pollReader(){
 }
 setTimeout(pollReader,12000);
 
-installDesktop(canSwitch).catch(handleError);
+const beginWalkthrough=installWalkthrough(canSwitch);
+installDesktop(canSwitch,beginWalkthrough).catch(handleError);

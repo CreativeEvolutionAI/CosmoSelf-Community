@@ -112,8 +112,9 @@ function register(){
     if(u.origin!==origin||u.pathname!=='/')throw Error('Unknown workspace');
     return fn(...args);
   });}
-  handle('profiles',()=>({active:active.id,welcome:!store.db.welcomed,modelPort:store.db.modelPort||1234,list:store.list().map(({id,name,language,demo,vault,role})=>({id,name,language,demo,vault,role}))}));
-  handle('welcomeDone',()=>{store.db.welcomed=true;store.save();});
+  handle('profiles',()=>({active:active.id,welcome:!store.db.welcomed,tourPending:!!store.db.tourPending,modelPort:store.db.modelPort||1234,list:store.list().map(({id,name,language,demo,vault,role})=>({id,name,language,demo,vault,role}))}));
+  handle('welcomeDone',startTour=>{store.db.welcomed=true;store.db.tourPending=startTour===true;store.save();});
+  handle('tourDone',()=>{store.db.tourPending=false;store.save();});
   handle('credential',(provider,key)=>{
     if(!['openai','deepseek'].includes(provider)||typeof key!=='string'||key.length>2048||/[\r\n]/.test(key))throw Error('Invalid API key');
     if(!safeStorage.isEncryptionAvailable())throw Error('System credential encryption is unavailable.');

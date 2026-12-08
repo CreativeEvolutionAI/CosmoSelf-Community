@@ -1,6 +1,6 @@
 import {pick,language} from './i18n.js';
 
-export async function installDesktop(canSwitch){
+export async function installDesktop(canSwitch,beginWalkthrough){
   const api=window.cosmoDesktop;if(!api)return;
   const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;};
   const btn=(text,fn)=>{const b=el('button',text,'button compact');b.type='button';b.onclick=async()=>{
@@ -22,13 +22,14 @@ export async function installDesktop(canSwitch){
     const title=el('h2',pick('从一颗星，开始你的宇宙','Start with a single star'));
     const copy=el('p',pick('跟随乔布斯的笔记认识星图，或直接建立属于你的角色和知识库。','Explore the Jobs archive, or begin with a role and a library of your own.'));
     const start=btn(pick('开始我的角色','Start my own role'),async()=>{
-      await api.welcomeDone();intro.close();show();const input=body.querySelector('[name=role-name]');input.scrollIntoView({block:'center'});input.focus();
+      await api.welcomeDone(true);data.tourPending=true;intro.close();show();const input=body.querySelector('[name=role-name]');input.scrollIntoView({block:'center'});input.focus();
     });start.classList.add('primary');
-    const explore=btn(pick('浏览乔布斯示例','Explore the Jobs archive'),async()=>{await api.welcomeDone();intro.close();});
+    const explore=btn(pick('浏览乔布斯示例','Explore the Jobs archive'),async()=>{await api.welcomeDone(true);intro.close();beginWalkthrough();});
     const actions=el('div','','actions');actions.append(start,explore);
     intro.append(art,title,copy,actions);document.body.append(intro);intro.showModal();
     intro.addEventListener('cancel',()=>api.welcomeDone());
   }
+  if(!data.welcome && data.tourPending)beginWalkthrough();
   refreshChip(); new MutationObserver(refreshChip).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   function show(which='profiles'){
     if(!dialog.open)dialog.showModal();
@@ -92,4 +93,82 @@ export async function installDesktop(canSwitch){
   tabs.addEventListener('click',()=>{body.dataset.mode='';});
   const guide=document.getElementById('setup-guide');
   if(guide){const link=btn(pick('管理组件与 CLI','Manage components & CLIs'),()=>{guide.close();show('tools');});guide.prepend(link);}
+}
+
+/** Walk through real navigation controls. Re-resolve targets when navigation redraws. */
+export function installWalkthrough(canSwitch) {
+  const steps = [
+    ['library','打开本地知识库','Open your library','在这里读写 Markdown 笔记，也能找到每篇笔记的原始链接。','Read and edit Markdown notes here, or follow a link back to its source.'],
+    ['graph','进入我的宇宙','Explore My Universe','点进一个星群，沿着连线找到与它相关的笔记。','Enter a cluster and follow a connection to a related note.'],
+    ['contacts','找到合作的人','Explore your network','从团队或组织进入人物档案，查看合作事件和出处。','Open a group, then a person to see collaborations and their sources.'],
+    ['models','选择回答方式','Choose how to answer','原文检索开箱可用。在这里选择 Ollama、LM Studio 或单独授权云端模型。','Passage search works immediately. Select Ollama, LM Studio or an optional cloud provider here.'],
+    ['chat','问自己的知识库','Ask your library','试着问一个问题，再点回答下方的引用回到笔记。右下角的星伴也能围绕当前页面回答。','Ask a question and open a citation beneath the answer. Orbit can also work beside the page you are reading.']
+  ];
+  const button=(text,fn)=>{const b=document.createElement('button');b.type='button';b.className='button compact';b.textContent=text;b.onclick=fn;return b;};
+  const entry=button('',()=>begin());
+  entry.id='product-walk';
+  const label=()=>entry.textContent=pick('产品导览','Product tour');
+  label();
+  document.querySelector('.brand').after(entry);
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  let current=null;
+  function begin() {
+    if(current || !canSwitch())return;
+    const focus=document.activeElement;
+    const layer=document.createElement('div');layer.className='walk-layer';
+    const ring=document.createElement('div');ring.className='walk-target';
+    const card=document.createElement('section');card.className='walk-card';card.setAttribute('role','dialog');
+    card.setAttribute('aria-labelledby','walk-title');
+    const counter=document.createElement('small'),title=document.createElement('h2'),copy=document.createElement('p');
+    title.id='walk-title';const actions=document.createElement('div');actions.className='actions';
+    const skip=button(pick('退出导览','Skip tour'),()=>end(true));
+    const back=button(pick('上一步','Back'),()=>draw(index-1));
+    const next=button('',()=>target()?.click());next.classList.add('primary');
+    const announce=document.createElement('div');announce.setAttribute('aria-live','polite');announce.append(counter,title,copy);
+    actions.append(skip,back,next);card.append(announce,actions);layer.append(ring,card);document.body.append(layer);
+    let index=0,raf=0,prev='',advanceTimer;
+    const target=()=>document.querySelector('#navigation [data-view="'+steps[index][0]+'"]');
+    const controls=new AbortController();
+    function layout(){
+      const t=target();
+      if(t){
+        const r=t.getBoundingClientRect(),cw=card.offsetWidth,ch=card.offsetHeight;
+        const key=[r.x,r.y,r.width,r.height,innerWidth,innerHeight,cw,ch].join(',');
+        if(key!==prev){
+          prev=key;Object.assign(ring.style,{left:(r.left-3)+'px',top:(r.top-3)+'px',width:(r.width+6)+'px',height:(r.height+6)+'px'});
+          const fits=r.right+cw+24<innerWidth;
+          card.style.left=Math.max(8,Math.min(innerWidth-cw-8,fits?r.right+15:r.left))+'px';
+          card.style.top=Math.max(8,Math.min(innerHeight-ch-8,fits?r.top-12:r.bottom+10))+'px';
+        }
+      }
+      raf=requestAnimationFrame(layout);
+    }
+    function draw(i){
+      index=i;prev='';const s=steps[i];
+      counter.textContent=pick('产品导览','Product tour')+' · '+(i+1)+' / '+steps.length;
+      title.textContent=pick(s[1],s[2]);copy.textContent=pick(s[3],s[4]);back.disabled=i===0;
+      next.textContent=i===steps.length-1?pick('打开对话并完成','Open chat & finish'):pick('打开并继续','Open & continue');
+      target()?.scrollIntoView({block:'nearest'});next.focus({preventScroll:true});
+    }
+    function end(restore){
+      clearTimeout(advanceTimer);cancelAnimationFrame(raf);controls.abort();layer.remove();current=null;
+      if(window.cosmoDesktop)window.cosmoDesktop.tourDone().catch(console.error);
+      if(restore&&focus?.isConnected)focus.focus({preventScroll:true});
+    }
+    document.addEventListener('click',event=>{
+      const matched=event.target.closest('#navigation [data-view]');
+      if(matched===target() && matched){
+        clearTimeout(advanceTimer);
+        advanceTimer=setTimeout(()=>index===steps.length-1?end(false):draw(index+1),100);
+      }else if(!card.contains(event.target)){event.preventDefault();event.stopImmediatePropagation();}
+    },{capture:true,signal:controls.signal});
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){event.preventDefault();end(true);}
+      if(event.key==='Tab'){const buttons=[skip,back,next].filter(b=>!b.disabled);
+        const i=buttons.indexOf(document.activeElement);event.preventDefault();
+        buttons[(i+(event.shiftKey?-1:1)+buttons.length)%buttons.length].focus();}
+    },{capture:true,signal:controls.signal});
+    current=layer;draw(0);layout();
+  }
+  return begin;
 }

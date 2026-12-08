@@ -14,6 +14,14 @@ async function launch(){
   page.setDefaultTimeout(25000);
   await page.locator('#desktop-switch').waitFor();
   if(await page.locator('#cosmo-intro[open]').count())await page.locator('#cosmo-intro button').last().click();
+  if(await page.locator('.walk-card').isVisible()){
+    await page.locator('#navigation [data-view=library]').click();
+    await page.locator('.walk-card button').filter({hasText:/^Back$/}).click();
+    for(let i=0;i<5;i++){await page.locator('.walk-card small').filter({hasText:(i+1)+' / 5'}).waitFor();await page.locator('.walk-card .primary').click();}
+    await page.locator('.walk-card').waitFor({state:'detached'});
+    await page.locator('#product-walk').click();await page.keyboard.press('Escape');
+    await page.locator('.walk-card').waitFor({state:'detached'});
+  }
   return page;
 }
 async function config(page){return page.evaluate(()=>fetch('/api/setup').then(r=>r.json()));}
